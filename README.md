@@ -54,7 +54,7 @@ The navigation links between the full portfolio and a shareable `/resume` view. 
 - `utils/project-details.ts`: project narratives, preview images, categories, and source-link availability.
 - `utils/hobbies.ts`: games (with an optional personal `note` for each), manga, books, ingredients and side-quest repositories.
 - `utils/screen.ts`: watched Star Wars and Marvel titles.
-- `utils/tracks.ts`: up to three songs for each game, manga, book series, film and show. `utils/library.ts` groups them, `components/NowPlaying.tsx` plays them and `components/music/Library.tsx` is the track list.
+- `utils/tracks.ts`: a short playlist for each game, manga, book series, film and show. `utils/library.ts` groups them, `components/NowPlaying.tsx` plays them and `components/music/Library.tsx` is the track list.
 - `components/guide/`: the bot and its chat window. `utils/chat-prompt.ts` builds what it knows from the files above.
 - `utils/game.ts`: achievement names and messages.
 - `utils/skill-groups.ts`: complete categorized skills; existing icon definitions are shared from `utils/constants.ts`.

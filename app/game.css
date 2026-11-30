@@ -187,6 +187,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .game-card { aspect-ratio: 2 / 3; border-radius: 10px; }
 .game-slot { position: absolute; z-index: 1; left: 8px; top: 8px; padding: 3px 6px; background: #0c0a14cc; font-family: var(--font-jetbrains-mono), monospace; font-size: 9px; }
 .game-title { position: absolute; z-index: 1; inset: auto 0 0; padding: 30px 8px 10px; background: linear-gradient(transparent, #0c0a14f2 60%); text-align: center; font-weight: 700; font-size: 13px; line-height: 1.3; }
+.game-title small { display: block; margin-top: 2px; font-size: 10px; font-weight: 500; color: #ffd36b; }
 
 .manga-covers { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 26px 16px; }
 .manga-cover { aspect-ratio: 2 / 3; border-radius: 3px 8px 8px 3px; box-shadow: 5px 5px 0 var(--ink); }
@@ -237,7 +238,8 @@ button.series:hover { translate: 0 -5px; }
 
 /* Hobby tabs */
 .hobby-top { scroll-margin-top: 96px; }
-.hobby-tabs { position: sticky; top: 94px; z-index: 20; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 7px; margin-bottom: 42px; }
+.hobby-dock { position: sticky; top: 94px; z-index: 20; margin-bottom: 42px; }
+.hobby-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 7px; }
 .hobby-tabs button { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 66px; padding: 8px 4px; border: 0; border-radius: 4px; background: transparent; font-weight: 700; font-size: 13px; line-height: 1.2; text-align: center; transition: color .15s; }
 .hobby-tabs button:hover:not([aria-selected="true"]) { background: var(--background-2); }
 .hobby-tabs button:hover .sprite { animation: hop .45s ease-out; }
@@ -248,17 +250,18 @@ button.series:hover { translate: 0 -5px; }
 .hobby-panel:focus-visible { outline: 3px solid var(--gold); outline-offset: 10px; }
 
 /* Pop-up pieces when a tab is picked */
-.burst { position: fixed; inset: 0; z-index: 70; pointer-events: none; overflow: hidden; }
-.pop { position: absolute; display: block; opacity: 0; animation: pop-float 1.7s cubic-bezier(.2, .8, .3, 1) forwards; filter: drop-shadow(3px 3px 0 #17141f55); }
-.bubble { padding: 14px 20px; background: #fff; color: #17141f; border: 3px solid #17141f; border-radius: 50%; font-family: var(--font-display), sans-serif; font-size: 24px; white-space: nowrap; }
+/* A band just around the tab bar. */
+.burst { position: absolute; inset: -44px 0; z-index: 1; pointer-events: none; }
+.pop { position: absolute; display: block; translate: 0 0; margin: -18px 0 0 -18px; opacity: 0; animation: pop-float 1.7s cubic-bezier(.2, .8, .3, 1) forwards; filter: drop-shadow(3px 3px 0 #17141f55); }
+.bubble { padding: 6px 11px; background: #fff; color: #17141f; border: 3px solid #17141f; border-radius: 50%; font-family: var(--font-display), sans-serif; font-size: 13px; white-space: nowrap; }
 .bubble::after { content: ""; position: absolute; left: 28%; bottom: -11px; width: 14px; height: 14px; background: #fff; border-right: 3px solid #17141f; border-bottom: 3px solid #17141f; transform: rotate(45deg) skew(14deg, 14deg); }
-.bubble.spiky { border: 0; border-radius: 0; padding: 30px 34px; color: #c8261d; clip-path: polygon(50% 0, 61% 18%, 80% 6%, 79% 28%, 100% 30%, 84% 48%, 100% 66%, 78% 70%, 82% 94%, 62% 80%, 50% 100%, 38% 80%, 18% 94%, 22% 70%, 0 66%, 16% 48%, 0 30%, 21% 28%, 20% 6%, 39% 18%); background: #ffe45c; }
+.bubble.spiky { border: 0; border-radius: 0; padding: 15px 17px; color: #c8261d; clip-path: polygon(50% 0, 61% 18%, 80% 6%, 79% 28%, 100% 30%, 84% 48%, 100% 66%, 78% 70%, 82% 94%, 62% 80%, 50% 100%, 38% 80%, 18% 94%, 22% 70%, 0 66%, 16% 48%, 0 30%, 21% 28%, 20% 6%, 39% 18%); background: #ffe45c; }
 .bubble.spiky::after { display: none; }
-.saber { width: 14px; height: 250px; }
-.saber i { position: absolute; left: 1px; bottom: 54px; width: 12px; height: 190px; border-radius: 8px 8px 2px 2px; background: #fff; box-shadow: 0 0 6px 2px var(--blade), 0 0 18px 7px var(--blade), 0 0 38px 12px var(--blade); transform-origin: bottom; animation: ignite .55s cubic-bezier(.3, 1.4, .5, 1) backwards; animation-delay: inherit; }
-.saber b { position: absolute; left: 0; bottom: 0; width: 14px; height: 54px; border: 2px solid #1f1d26; border-radius: 3px; background: repeating-linear-gradient(#d9dde6 0 7px, #565b68 7px 11px); }
-.streak { width: 120px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, #7fc8ff, #fff); animation-name: warp; }
-.boom { padding: 24px 30px; background: #ffd400; color: #b3121b; font-family: var(--font-display), sans-serif; font-size: 28px; clip-path: polygon(50% 0, 63% 20%, 88% 8%, 82% 34%, 100% 50%, 82% 64%, 90% 92%, 63% 80%, 50% 100%, 36% 80%, 10% 92%, 18% 64%, 0 50%, 18% 34%, 12% 8%, 37% 20%); }
+.saber { width: 8px; height: 68px; margin-top: -32px; }
+.saber i { position: absolute; left: 1px; bottom: 18px; width: 6px; height: 50px; border-radius: 8px 8px 2px 2px; background: #fff; box-shadow: 0 0 3px 1px var(--blade), 0 0 9px 3px var(--blade), 0 0 18px 5px var(--blade); transform-origin: bottom; animation: ignite .55s cubic-bezier(.3, 1.4, .5, 1) backwards; animation-delay: inherit; }
+.saber b { position: absolute; left: 0; bottom: 0; width: 8px; height: 18px; border: 1px solid #1f1d26; border-radius: 3px; background: repeating-linear-gradient(#d9dde6 0 7px, #565b68 7px 11px); }
+.streak { width: 48px; height: 2px; border-radius: 3px; background: linear-gradient(90deg, transparent, #7fc8ff, #fff); animation-name: warp; }
+.boom { padding: 12px 15px; background: #ffd400; color: #b3121b; font-family: var(--font-display), sans-serif; font-size: 14px; clip-path: polygon(50% 0, 63% 20%, 88% 8%, 82% 34%, 100% 50%, 82% 64%, 90% 92%, 63% 80%, 50% 100%, 36% 80%, 10% 92%, 18% 64%, 0 50%, 18% 34%, 12% 8%, 37% 20%); }
 
 /* Star Wars and Marvel shelves */
 .screen { --foreground: #f5f2ff; --muted: #b9b4d0; padding: 30px; border: 3px solid var(--ink); border-radius: 8px; box-shadow: 7px 7px 0 var(--ink); color: var(--foreground); }
@@ -294,12 +297,6 @@ button.poster { display: block; width: 100%; padding: 0; background: transparent
 .posters p span { display: block; margin-top: 2px; font-family: var(--font-jetbrains-mono), monospace; font-size: 10px; color: var(--muted); }
 
 /* Key art for the games that change each version */
-.live-games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 30px; }
-.live-card { aspect-ratio: 4 / 3; border-radius: 10px; }
-.live-caption { position: absolute; z-index: 1; inset: auto 0 0; padding: 12px 16px; background: #0c0a14e6; text-align: left; }
-.live-caption strong, .live-caption small { display: block; }
-.live-caption strong { font-size: 15px; }
-.live-caption small { margin-top: 2px; font-size: 12px; color: #ffd36b; }
 
 /* One series laid out book by book */
 .series-books { margin-top: 44px; }
@@ -493,8 +490,8 @@ button.poster { display: block; width: 100%; padding: 0; background: transparent
 @keyframes flame-sway { from { transform: rotate(-6deg) scale(1); } to { transform: rotate(6deg) scale(1.15); } }
 @keyframes ink { from { clip-path: circle(0 at var(--ink-x) var(--ink-y)); } to { clip-path: circle(160% at var(--ink-x) var(--ink-y)); } }
 @keyframes blink { to { opacity: .2; } }
-@keyframes pop-float { 0% { opacity: 0; scale: .2; rotate: 0deg; translate: 0 40px; } 18% { opacity: 1; scale: 1.15; } 30% { scale: 1; rotate: var(--turn); } 70% { opacity: 1; } 100% { opacity: 0; scale: .9; rotate: var(--turn); translate: 0 -90px; } }
-@keyframes warp { 0% { opacity: 0; translate: -200px 0; scale: .2 1; } 30% { opacity: 1; } 100% { opacity: 0; translate: 320px 0; scale: 2.4 1; } }
+@keyframes pop-float { 0% { opacity: 0; scale: .2; rotate: 0deg; translate: 0 14px; } 18% { opacity: 1; scale: 1.15; } 30% { scale: 1; rotate: var(--turn); } 70% { opacity: 1; } 100% { opacity: 0; scale: .9; rotate: var(--turn); translate: 0 -22px; } }
+@keyframes warp { 0% { opacity: 0; translate: -50px 0; scale: .2 1; } 30% { opacity: 1; } 100% { opacity: 0; translate: 60px 0; scale: 1.4 1; } }
 @keyframes ignite { from { scale: 1 0; } }
 @keyframes equalize { from { transform: scaleY(.25); } }
 @keyframes caret { to { translate: 4px 0; } }
@@ -544,16 +541,17 @@ button.poster { display: block; width: 100%; padding: 0; background: transparent
 }
 @media (max-width: 600px) {
   .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .live-games { grid-template-columns: 1fr; gap: 16px; }
   .book-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; }
   .manga-covers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; }
   .posters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 10px; }
   .screen { padding: 16px; }
-  .hobby-tabs { top: 80px; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; padding: 4px; }
+  .hobby-dock { top: 80px; }
+  .hobby-tabs { gap: 2px; padding: 4px; }
   .hobby-tabs button { min-height: 54px; font-size: 9px; padding: 6px 1px; }
   .hobby-tabs .sprite { width: 24px; height: auto; }
-  .bubble { font-size: 17px; padding: 9px 14px; }
-  .saber { scale: .7; }
+  /* Fewer pieces on a narrow screen. */
+  .pop:nth-child(3n) { display: none; }
+  .bubble { font-size: 11px; padding: 4px 8px; }
   .manga-native { font-size: 14px; }
   .case-gallery { grid-template-columns: 1fr; }
   .lobby { gap: 8px; padding: 16px; }

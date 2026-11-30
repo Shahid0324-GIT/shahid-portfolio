@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
 import Sprite, { SpriteName } from "@/components/Sprite";
 
 export type BurstKind = "games" | "manga" | "books" | "kitchen" | "starwars" | "mcu";
@@ -15,12 +14,16 @@ const sprites: Partial<Record<BurstKind, { names: SpriteName[]; colors: string[]
 const bubbles = ["ドン!", "バン!", "ゴゴゴ", "えっ?!", "やった!", "ズバッ", "!!", "ワクワク"];
 const sabers = ["#3da9ff", "#4dff7a", "#ff3b3b", "#b975ff"];
 const words = ["BOOM!", "WHAM!", "POW!"];
-const COUNT = 22;
+const COUNT = 18;
 
-/** Spreads pieces over the screen without clumping, using fixed steps instead of random numbers. */
+/**
+ * Lines the pieces up along the top and bottom edges of the tab bar, so the labels stay
+ * readable. Fixed steps stand in for random numbers.
+ */
 const place = (i: number, seed: number) => ({
-  left: `${((i * 37 + seed * 13) % 92) + 2}%`,
-  top: `${((i * 53 + seed * 29) % 78) + 10}%`,
+  left: `${(i + .5) * (100 / COUNT) + ((i * 7 + seed * 3) % 5) - 2}%`,
+  // The bar spans 44px in from each edge; pieces start just outside it and drift up.
+  top: `calc(${i % 2 ? "100% - 18px" : "28px"} + ${((i * 11 + seed * 5) % 17) - 8}px)`,
   animationDelay: `${((i * 7 + seed) % 11) * 45}ms`,
   "--turn": `${((i * 47 + seed * 11) % 60) - 30}deg`,
 }) as React.CSSProperties;
@@ -34,10 +37,10 @@ function piece(kind: BurstKind, i: number, seed: number) {
   }
   if (kind === "mcu" && i % 7 === 3) return <span key={i} className="pop boom" style={style}>{words[(i + seed) % words.length]}</span>;
   const set = sprites[kind]!;
-  return <span key={i} className="pop" style={{ ...style, color: set.colors[(i + seed) % set.colors.length] }}><Sprite name={set.names[(i + seed) % set.names.length]} size={44 + (i % 4) * 14} /></span>;
+  return <span key={i} className="pop" style={{ ...style, color: set.colors[(i + seed) % set.colors.length] }}><Sprite name={set.names[(i + seed) % set.names.length]} size={24 + (i % 4) * 5} /></span>;
 }
 
-/** A short themed shower shown when a hobby tab is chosen. `seed` changes on every pick. */
+/** A short themed flurry around the tabs when one is chosen. `seed` changes on every pick. */
 export default function Burst({ kind, seed }: { kind: BurstKind; seed: number }) {
   const [done, setDone] = useState(0);
   useEffect(() => {
@@ -46,5 +49,5 @@ export default function Burst({ kind, seed }: { kind: BurstKind; seed: number })
   }, [seed]);
   // Seed 0 is the first page load, which stays calm.
   if (!seed || done === seed) return null;
-  return createPortal(<div key={seed} className="burst" aria-hidden="true">{Array.from({ length: COUNT }, (_, i) => piece(kind, i, seed))}</div>, document.body);
+  return <div key={seed} className="burst" aria-hidden="true">{Array.from({ length: COUNT }, (_, i) => piece(kind, i, seed))}</div>;
 }

@@ -25,9 +25,9 @@ stored in this repository. The addresses are in `utils/hobbies.ts` and `utils/sc
 
 | Covers | Service |
 | --- | --- |
-| Games | Steam store artwork (cdn.cloudflare.steamstatic.com) |
+| Games | Steam store artwork (cdn.cloudflare.steamstatic.com, shared.fastly.steamstatic.com) |
 | Genshin Impact, Honkai: Star Rail key art | Apple App Store (mzstatic.com) |
-| Rayman Legends, Metroid Dread | Wikipedia (upload.wikimedia.org) |
+| Rayman Legends, Metroid Dread, Ghost Recon: Future Soldier, Splinter Cell: Blacklist | Wikipedia (upload.wikimedia.org) |
 | Manga | AniList (s4.anilist.co) |
 | Books | Open Library Covers (covers.openlibrary.org); nine from Apple Books (mzstatic.com) |
 | Films and specials | Wikipedia (upload.wikimedia.org) |

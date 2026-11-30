@@ -9,5 +9,5 @@ import History from "@/components/History";
 import Contact from "@/components/Contact";
 
 export default function Home() {
-  return <main id="top"><Preloader /><PageMotion /><Hero /><About /><Inventory /><Projects /><OffClock /><History /><Contact /></main>;
+  return <main id="top"><Preloader /><PageMotion /><Hero /><About /><Inventory /><Projects /><History /><OffClock /><Contact /></main>;
 }

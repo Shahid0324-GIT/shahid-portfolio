@@ -16,8 +16,8 @@ type Item = { label: string; id: string; native?: string };
 const portfolioNavigation: Item[] = [
   { label: "About", id: "about", native: "紹介" },
   { label: "Work", id: "projects", native: "作品" },
-  { label: "Off hours", id: "offclock", native: "趣味" },
   { label: "Experience", id: "experience", native: "経歴" },
+  { label: "Off hours", id: "offclock", native: "趣味" },
   { label: "Contact", id: "contact", native: "連絡" },
 ];
 const resumeNavigation: Item[] = [

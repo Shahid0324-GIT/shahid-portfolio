@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Music } from "lucide-react";
-import { Game, GAMES, LIVE_GAMES } from "@/utils/hobbies";
+import { Game, GAMES } from "@/utils/hobbies";
 import { unlock } from "@/utils/game";
 import { clearChoice, setTrack, useChoice, useTrack } from "@/utils/music";
 import { TRACKS } from "@/utils/tracks";
@@ -18,7 +18,7 @@ export default function GameShelf() {
   const playing = useTrack();
   const choice = useChoice("game");
   // The last game with a song stays selected, even after changing tabs or stopping it.
-  const game = [...GAMES, ...LIVE_GAMES].find(item => choice && "game:" + item.title === groupOf(choice)) ?? picked;
+  const game = GAMES.find(item => choice && "game:" + item.title === groupOf(choice)) ?? picked;
   const playingGame = playing?.startsWith("game:") ? nameOf(playing) : null;
   // The song heard last for this game, or its headline song.
   const track = TRACKS[choice && groupOf(choice) === "game:" + game.title ? choice : "game:" + game.title];
@@ -43,19 +43,11 @@ export default function GameShelf() {
       viewport={{ once: true, amount: .2 }} transition={{ type: "spring", stiffness: 220, damping: 18, delay: (index % 8) * .05 }}>
       <button type="button" className="holo game-card" aria-pressed={game.title === item.title} data-playing={playingGame === item.title || undefined} aria-label={label(item)} data-cursor={TRACKS["game:" + item.title] ? "PLAY" : "SELECT"} data-sfx
         onClick={() => select(item)} onPointerMove={tilt} onPointerLeave={untilt}>
-        <Image className="cover-art" src={item.cover} alt={`${item.edition} cover art`} width={600} height={900} unoptimized />
+        <Image className="cover-art" src={item.cover} alt={`${item.edition} cover art`} width={600} height={900} style={item.focus ? { objectPosition: item.focus } : undefined} unoptimized />
         <span className="game-slot">SLOT {String(index + 1).padStart(2, "0")}</span>
         {TRACKS["game:" + item.title] && <span className="has-track" aria-hidden="true"><Music size={12} /></span>}
-        <span className="game-title">{item.title}</span>
+        <span className="game-title">{item.title}{item.version && <small>{item.version}</small>}</span>
       </button>
     </motion.li>)}</ul>
-    <ul className="live-games">{LIVE_GAMES.map(item => <li key={item.title}>
-      <button type="button" className="holo live-card" aria-pressed={game.title === item.title} data-playing={playingGame === item.title || undefined} aria-label={label(item)} data-cursor="PLAY" data-sfx
-        onClick={() => select(item)} onPointerMove={tilt} onPointerLeave={untilt}>
-        <Image className="cover-art" src={item.cover} alt={`${item.title} key art`} width={960} height={720} unoptimized />
-        {TRACKS["game:" + item.title] && <span className="has-track" aria-hidden="true"><Music size={12} /></span>}
-        <span className="live-caption"><strong>{item.title}</strong><small>{item.edition}</small></span>
-      </button>
-    </li>)}</ul>
   </div>;
 }

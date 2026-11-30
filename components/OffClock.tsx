@@ -63,10 +63,11 @@ export default function OffClock() {
 
   return <section className="off-section" id="offclock" aria-labelledby="off-title">
     <div className="section-shell">
-      <ChapterHead episode="第四話" label="Off the clock" id="off-title" title="Side of me that doesn't ship">
+      <ChapterHead episode="第五話" label="Off the clock" id="off-title" title="Side of me that doesn't ship">
         Fantasy books, manga, games, a stove and two film universes. Pick a tab.
       </ChapterHead>
       <div ref={top} className="hobby-top" />
+      <div className="hobby-dock">
       <div className="hobby-tabs panel" role="tablist" aria-label="Hobbies">{tabs.map((tab, index) =>
         <button key={tab.id} ref={element => { buttons.current[index] = element; }} type="button" role="tab" id={"hobby-tab-" + tab.id} aria-selected={active === tab.id} aria-controls="hobby-panel" tabIndex={active === tab.id ? 0 : -1} data-sfx data-cursor="OPEN"
           style={{ "--tab": tab.color } as React.CSSProperties}
@@ -84,6 +85,8 @@ export default function OffClock() {
           <Sprite name={tab.sprite} size={30} /><span>{tab.label}</span>
         </button>)}
       </div>
+      <Burst kind={active} seed={seed} />
+      </div>
       <motion.div key={active} id="hobby-panel" className="hobby-panel" role="tabpanel" aria-labelledby={"hobby-tab-" + active} tabIndex={0}
         initial={reduced || !seed ? false : { opacity: 0, y: 30, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 220, damping: 22 }}>
         {active === "games" && <GameShelf />}
@@ -92,7 +95,6 @@ export default function OffClock() {
         {active === "kitchen" && <CookingPot />}
         {(active === "starwars" || active === "mcu") && <ScreenShelf key={active} universe={active} />}
       </motion.div>
-      <Burst kind={active} seed={seed} />
       <p className="credits-note">Artwork, posters, music and titles belong to their respective owners. Sources: Steam, the App Store, AniList, Open Library, Wikipedia, TVMaze, YouTube and Apple Music.</p>
     </div>
   </section>;

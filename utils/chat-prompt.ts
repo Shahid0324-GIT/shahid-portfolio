@@ -1,7 +1,7 @@
 // Server only. Everything the guide bot is allowed to know, built from the same data
 // that draws the site. It is sent with every message, so it is kept short.
 import { DATA, PROJECTS, SKILLS, SOCIALS, WORK } from "@/utils/constants";
-import { BOOKS, GAMES, INGREDIENTS, LIVE_GAMES, MANGA, SIDE_QUESTS } from "@/utils/hobbies";
+import { BOOKS, GAMES, INGREDIENTS, MANGA, SIDE_QUESTS } from "@/utils/hobbies";
 import { STAR_WARS, MCU } from "@/utils/screen";
 import { HOBBY_TABS, SECTIONS } from "@/utils/chat";
 
@@ -17,7 +17,7 @@ const FACTS = [
   ...PROJECTS.map(project => `- ${project.id}: ${project.title} (${list(project.tech)}). ${project.description}${project.links.live ? " Has a live demo." : ""}`),
   `Side projects: ${list(SIDE_QUESTS.map(quest => quest.name))}.`,
   "Hobbies: gaming, reading manga, fantasy books, cooking, Star Wars and Marvel.",
-  `Games Shahid plays: ${list([...GAMES, ...LIVE_GAMES].map(game => game.title))}.`,
+  `Games Shahid plays: ${list(GAMES.map(game => game.title))}.`,
   `Manga Shahid reads: ${list(MANGA.map(manga => manga.title))}.`,
   `Books Shahid has read: ${list(BOOKS.map(series => `${series.title} by ${series.author}`))}. No other books are listed.`,
   `Shahid has watched all the Star Wars titles (${STAR_WARS.length} on the shelf) and all the Marvel titles (${MCU.length} on the shelf).`,

@@ -13,7 +13,7 @@ export default function History() {
   const length = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
 
   return <section className="section-shell experience-section" id="experience" aria-labelledby="experience-title">
-    <ChapterHead episode="第五話" label="Story so far" id="experience-title" title="Save points">
+    <ChapterHead episode="第四話" label="Story so far" id="experience-title" title="Save points">
       From mentoring developers to building production systems. Each stop unlocked something.
     </ChapterHead>
     <ol className="trail" ref={path}>

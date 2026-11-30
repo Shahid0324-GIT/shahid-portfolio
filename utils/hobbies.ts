@@ -9,11 +9,16 @@ export type Game = {
   cover: string;
   /** Optional: add your own one-line memory here and it appears when selected. */
   note?: string;
+  /** For games that change with each version, shown on the cover. */
+  version?: string;
+  /** Which part of a wide picture to keep when it is cut to the cover shape. */
+  focus?: string;
 };
 
 const steam = (id: number) => `https://cdn.cloudflare.steamstatic.com/steam/apps/${id}/library_600x900_2x.jpg`;
 const wikipedia = (path: string) => `https://upload.wikimedia.org/wikipedia/en/${path}`;
 const appStore = (path: string) => `https://is1-ssl.mzstatic.com/image/thumb/${path}/960x720bb.jpg`;
+const steamAsset = (path: string) => `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${path}`;
 
 export const GAMES: Game[] = [
   { title: "Elden Ring", edition: "Elden Ring", cover: steam(1245620) },
@@ -26,21 +31,29 @@ export const GAMES: Game[] = [
   { title: "Uncharted", edition: "Legacy of Thieves Collection", cover: steam(1659420) },
   { title: "Ghost of Tsushima", edition: "Director's Cut", cover: steam(2215430) },
   { title: "God of War", edition: "God of War (2018)", cover: steam(1593500) },
+  // The version games show official key art for the version named, so update both together.
+  { title: "Genshin Impact", edition: "Version 7.2, Hour of Ruin", version: "Version 7.2", focus: "20% center", cover: appStore("PurpleSource211/v4/9c/57/09/9c57096c-000f-08e7-1f0c-c733b17e7453/EN-1.jpg") },
+  { title: "Honkai: Star Rail", edition: "Version 4.7, Now, Lay Laughter to All Stars", version: "Version 4.7", focus: "70% center", cover: appStore("PurpleSource211/v4/51/30/9b/51309b22-0b19-085a-edec-f396ac552773/EN-2732_U00d72048-0-4.7KV.jpg") },
+  { title: "Wuthering Waves", edition: "Wuthering Waves", cover: steamAsset("3513350/075494dcac9d43280880c549c9c0c783020ae7e1/library_capsule_2x.jpg") },
   { title: "Rayman", edition: "Rayman Legends", cover: wikipedia("f/f6/Rayman_Legends_Box_Art.jpg") },
   { title: "Ori and the Blind Forest", edition: "Definitive Edition", cover: steam(387290) },
   { title: "Ori and the Will of the Wisps", edition: "Ori and the Will of the Wisps", cover: steam(1057090) },
   { title: "Hollow Knight", edition: "Hollow Knight", cover: steam(367520) },
   { title: "Hollow Knight: Silksong", edition: "Silksong", cover: steam(1030300) },
   { title: "Metroid Dread", edition: "Metroid Dread", cover: wikipedia("f/f7/Metroid_Dread_Banner.png") },
-];
-
-/**
- * Games that change with each version. The art is the official App Store key art for the
- * version named here, so update both together when a new version lands.
- */
-export const LIVE_GAMES: Game[] = [
-  { title: "Genshin Impact", edition: "Version 7.2, Hour of Ruin", cover: appStore("PurpleSource211/v4/9c/57/09/9c57096c-000f-08e7-1f0c-c733b17e7453/EN-1.jpg") },
-  { title: "Honkai: Star Rail", edition: "Version 4.7, Now, Lay Laughter to All Stars", cover: appStore("PurpleSource211/v4/51/30/9b/51309b22-0b19-085a-edec-f396ac552773/EN-2732_U00d72048-0-4.7KV.jpg") },
+  { title: "Cyberpunk 2077", edition: "Cyberpunk 2077", cover: steam(1091500) },
+  { title: "Call of Duty", edition: "Call of Duty 4: Modern Warfare", cover: steam(7940) },
+  { title: "Battlefield", edition: "Battlefield 1", cover: steam(1238840) },
+  { title: "Ghost Recon: Future Soldier", edition: "Tom Clancy's Ghost Recon: Future Soldier", cover: wikipedia("c/c4/Tom_Clancy_Ghost_Recon_Future_Soldier_Game_Cover.jpg") },
+  { title: "Ghost Recon Wildlands", edition: "Tom Clancy's Ghost Recon Wildlands", cover: steam(460930) },
+  { title: "Splinter Cell: Blacklist", edition: "Tom Clancy's Splinter Cell: Blacklist", cover: wikipedia("4/47/Tom_Clancy%27s_Splinter_Cell_Blacklist_box_art.png") },
+  { title: "Castlevania", edition: "Advance Collection", cover: steam(1552550) },
+  { title: "Silent Hill", edition: "Silent Hill 2", cover: steam(2124490) },
+  { title: "Control", edition: "Ultimate Edition", cover: steam(870780) },
+  { title: "Devil May Cry", edition: "Devil May Cry 5", cover: steam(601150) },
+  { title: "Red Dead Redemption 2", edition: "Red Dead Redemption 2", cover: steam(1174180) },
+  { title: "Horizon Zero Dawn", edition: "Remastered", cover: steam(2561580) },
+  { title: "Metal Gear Solid V", edition: "The Phantom Pain", cover: steam(287700) },
 ];
 
 export type Manga = { title: string; native: string; author: string; cover: string };
