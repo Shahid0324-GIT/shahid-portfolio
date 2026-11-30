@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Asterisk } from "lucide-react";
+import { Flame } from "lucide-react";
 import { DATA } from "@/utils/constants";
 
 const names = [
@@ -33,9 +33,9 @@ export default function Preloader() {
     return () => { cancelAnimationFrame(frame); timers.forEach(clearTimeout); };
   }, []);
 
-  return <AnimatePresence>{visible && <motion.div className="intro-loader" aria-hidden="true" initial={{ opacity: 1 }} exit={{ y: "-100%" }} transition={{ duration: .55, ease: [.76, 0, .24, 1] }}>
-    <div className="intro-top"><span className="wordmark">shahid<span>.</span></span><span className="eyebrow">CODE & CRAFT</span></div>
-    <div className="intro-center"><Asterisk className="intro-star" /><span className="intro-name" lang={names[index].lang} dir={names[index].lang === "ar" ? "rtl" : "ltr"} key={index}>{names[index].text}</span><span className="intro-greeting" lang={names[index].lang}>{names[index].label}</span></div>
-    <div className="intro-bottom"><span className="eyebrow">THOUGHTFUL INTERFACES. RELIABLE SYSTEMS.</span><div className="intro-line"><span /></div><span className="eyebrow">TELANGANA, INDIA</span></div>
+  return <AnimatePresence>{visible && <motion.div className="intro-loader" aria-hidden="true" onClick={() => setVisible(false)} initial={{ opacity: 1 }} exit={{ y: "-100%" }} transition={{ duration: .55, ease: [.76, 0, .24, 1] }}>
+    <div className="intro-top"><span className="wordmark"><span>shahid<b>.</b></span></span><span className="eyebrow">NOW LOADING</span></div>
+    <div className="intro-center"><Flame className="intro-star" /><span className="intro-name" lang={names[index].lang} dir={names[index].lang === "ar" ? "rtl" : "ltr"} key={index}>{names[index].text}</span><span className="intro-greeting" lang={names[index].lang}>{names[index].label}</span></div>
+    <div className="intro-bottom"><span className="eyebrow">TAP TO SKIP CUTSCENE</span><div className="intro-line"><span /></div><span className="eyebrow">TELANGANA, INDIA</span></div>
   </motion.div>}</AnimatePresence>;
 }

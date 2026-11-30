@@ -1,0 +1,54 @@
+/* Navigation: a floating game menu on the portfolio, a flat bar on the resume. */
+.site-header { position: fixed; z-index: 50; inset: 0 0 auto; pointer-events: none; }
+.nav-bar { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.nav-brand { display: flex; align-items: center; gap: 12px; }
+.wordmark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display), sans-serif; font-size: 21px; line-height: 1; }
+.wordmark b { color: var(--primary); font-weight: 400; }
+.wordmark i { width: 34px; height: 34px; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); border: 2px solid var(--ink); border-radius: 6px; font-style: normal; font-size: 16px; rotate: -6deg; transition: rotate .3s cubic-bezier(.3, 2.4, .5, 1); }
+.wordmark:hover i { rotate: 8deg; }
+.desktop-nav { display: flex; align-items: center; gap: 4px; }
+.desktop-nav a { position: relative; }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.theme-toggle { width: 38px; height: 38px; display: grid; place-items: center; background: transparent; }
+.menu-toggle { display: none; width: 38px; height: 38px; place-items: center; padding: 0; background: transparent; }
+.nav-button { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+
+.is-save { padding: 14px 16px 0; }
+.is-save .nav-bar { max-width: 1180px; margin: 0 auto; padding: 8px 10px 8px 12px; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(14px); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 5px 5px 0 var(--ink); }
+.is-save .desktop-nav a { display: block; padding: 5px 13px; border-radius: 7px; isolation: isolate; }
+.is-save .nav-label { display: grid; justify-items: center; font-size: 13px; font-weight: 700; line-height: 1.25; transition: color .15s; }
+.is-save .nav-label small { font-size: 9px; font-weight: 500; letter-spacing: .15em; color: var(--muted); }
+.is-save .nav-marker { position: absolute; inset: 0; z-index: -1; background: var(--foreground); border-radius: 7px; }
+.is-save .desktop-nav a[data-marked] .nav-label, .is-save .desktop-nav a[data-marked] small { color: var(--background); }
+.is-save .nav-button { background: var(--primary); color: var(--on-primary); border: 2px solid var(--ink); border-radius: 8px; box-shadow: 3px 3px 0 var(--ink); transition: translate .15s, box-shadow .15s; }
+.is-save .nav-button:hover { translate: -2px -2px; box-shadow: 5px 5px 0 var(--ink); }
+.is-save .theme-toggle, .is-save .menu-toggle { border: 2px solid var(--ink); border-radius: 8px; }
+.is-save .theme-toggle svg { transition: rotate .4s cubic-bezier(.3, 2.2, .5, 1); }
+.is-save .theme-toggle:hover svg { rotate: 40deg; }
+.is-save .theme-toggle:hover, .is-save .menu-toggle:hover { background: var(--gold); color: #17141f; }
+
+.is-resume .nav-bar { height: 60px; padding: 0 24px; background: color-mix(in srgb, var(--background) 82%, transparent); backdrop-filter: blur(12px) saturate(180%); border-bottom: 1px solid var(--line); font-family: var(--font-geist), Arial, sans-serif; }
+.is-resume .wordmark { font-family: var(--font-geist), Arial, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: -.04em; }
+.is-resume .nav-crumb { padding-left: 12px; border-left: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.is-resume .desktop-nav a { padding: 7px 12px; border-radius: 6px; font-size: 13px; color: var(--muted); }
+.is-resume .desktop-nav a:hover { background: var(--background-2); color: var(--foreground); }
+.is-resume .desktop-nav a[aria-current="location"] { color: var(--foreground); }
+.is-resume .nav-button { height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; font-weight: 500; background: var(--surface); }
+.is-resume .nav-button:hover { background: var(--background-2); }
+.is-resume .nav-button.solid { background: var(--foreground); border-color: var(--foreground); color: var(--background); }
+.is-resume .nav-button.solid:hover { opacity: .85; }
+.is-resume .theme-toggle, .is-resume .menu-toggle { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 6px; }
+.is-resume .theme-toggle:hover, .is-resume .menu-toggle:hover { background: var(--background-2); }
+
+@media (max-width: 960px) {
+  .desktop-nav { display: none; }
+  .menu-toggle { display: grid; }
+}
+@media (max-width: 520px) {
+  .is-save { padding: 10px 10px 0; }
+  .is-resume .nav-bar { padding: 0 14px; gap: 10px; }
+  .nav-button { padding: 0 10px; }
+  .nav-button span { display: none; }
+  .is-resume .nav-button.solid span { display: inline; }
+  .is-resume .nav-crumb { display: none; }
+}

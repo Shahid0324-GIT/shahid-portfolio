@@ -142,6 +142,38 @@ export const WORK = [
 
 export const PROJECTS = [
   {
+    id: "chronicles",
+    title: "Chronicles",
+    tech: ["Next.js", "FastAPI", "LangGraph", "PostgreSQL"],
+    links: {
+      live: "",
+      repo: "https://github.com/Shahid0324-GIT/chronicles",
+    },
+    description:
+      "A story atlas that turns approved sources into cited summary, arc and character pages.",
+    highlights: [
+      "Every Paragraph Linked to a Source",
+      "Reads Pages Only After Approval",
+      "Free-Tier Model Failover",
+    ],
+  },
+  {
+    id: "forge-fsd",
+    title: "ForgeFSD",
+    tech: ["Python", "LangGraph", "FastAPI", "React", "Docker"],
+    links: {
+      live: "",
+      repo: "https://github.com/Shahid0324-GIT/forge-fsd",
+    },
+    description:
+      "Local-first proof of concept where agents plan, build, browser-test and repair small web apps.",
+    highlights: [
+      "Human Approval Before Every Build",
+      "Frozen Browser Tests in Docker",
+      "Circuit Breaker on Calls and Tokens",
+    ],
+  },
+  {
     id: "freelance-flow",
     title: "Freelance Flow",
     tech: ["Next.js 16", "FastAPI", "PostgreSQL", "Zustand"],
@@ -210,7 +242,7 @@ export const PROJECTS = [
     tech: ["Next.js 16", "Gemini AI", "Vercel AI SDK"],
     links: {
       live: "",
-      repo: "https://github.com/Shahid0324-GIT/reverse-ats-resume",
+      repo: "https://github.com/Shahid0324-GIT/ats-reverse",
     },
     description:
       "Intelligent tool that transforms raw text into ATS-optimized LaTeX resumes using Google Gemini.",

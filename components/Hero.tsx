@@ -1,14 +1,55 @@
-import { ArrowDown, ArrowUpRight, Asterisk, Code2 } from "lucide-react";
-import { DATA } from "@/utils/constants";
-const keys = ["esc", "1", "2", "3", "4", "5", "6", "7", "tab", "Q", "W", "E", "R", "T", "Y", "U", "caps", "A", "S", "D", "F", "G", "H", "J", "shift", "Z", "X", "C", "V", "B", "N", "↵"];
+"use client";
+
+import Link from "next/link";
+import { useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import Camp from "@/components/game/Camp";
+import { SOCIALS } from "@/utils/constants";
+
+const menu = [
+  { label: "Start the quest", hint: "See my work", href: "#projects" },
+  { label: "Character sheet", hint: "Who I am", href: "#about" },
+  { label: "Off the clock", hint: "Games, books, food", href: "#offclock" },
+  { label: "Skip cutscene", hint: "Resume view", href: "/resume" },
+];
+
 export default function Hero() {
+  const reduced = useReducedMotion();
+  const items = useRef<(HTMLAnchorElement | null)[]>([]);
+  const move = (index: number) => items.current[(index + menu.length) % menu.length]?.focus();
+
   return <section className="hero" aria-labelledby="hero-title">
-    <div className="hero-sky" aria-hidden="true" />
-    <svg className="hero-thread" viewBox="0 0 1440 850" fill="none" aria-hidden="true"><path d="M-80 440C250 55 25 1020 470 650S1000 180 1035 490 1350 900 1520 300" stroke="currentColor" strokeWidth="1.5" /><path className="wave-trace" d="M-80 440C250 55 25 1020 470 650S1000 180 1035 490 1350 900 1520 300" pathLength="1000" strokeWidth="2" /><path className="wave-spark" d="M-80 440C250 55 25 1020 470 650S1000 180 1035 490 1350 900 1520 300" pathLength="1000" strokeWidth="3" /></svg>
-    <div className="keyboard-object" aria-hidden="true"><div className="keyboard-brand">BUILT WITH CURIOSITY</div><div className="keyboard-keys">{keys.map((key, i) => <span className={i === 0 || key === "↵" ? "key-accent" : ""} key={i}>{key}</span>)}</div><div className="keyboard-space"><span>ctrl</span><span /><span>alt</span></div></div>
-    <div className="code-object" aria-hidden="true"><div className="code-object-top"><span /><span /><span /><small>hello.ts</small></div><code><span>const</span> engineer = &#123;<br />&nbsp; name: <em>&apos;Shahid&apos;</em>,<br />&nbsp; builds: <em>&apos;useful things&apos;</em>,<br />&nbsp; curiosity: <strong>Infinity</strong><br />&#125;;</code><Code2 size={28} /></div>
-    <div className="hero-content"><p className="eyebrow hero-eyebrow"><span className="status-dot" /> FULLSTACK ENGINEER · TELANGANA, INDIA</p><h1 id="hero-title">CODE <span className="hero-amp">&</span><br /><span className="hero-craft">CRAFT<Asterisk aria-hidden="true" /></span></h1><p className="hero-description">Thoughtful interfaces. Reliable systems.<br />I&apos;m Shahid. I build the whole experience.</p><a className="pill-link" href="#projects">Explore my work <ArrowDown size={17} /></a></div>
-    <div className="hero-note" aria-hidden="true"><span>FROM IDEA</span><ArrowUpRight size={36} /><span>TO SOMETHING REAL.</span></div>
-    <div className="hero-bottom"><span>{DATA.name}</span><span>SCROLL TO DISCOVER <ArrowDown size={13} /></span><span>DESIGNED WITH INTENT. BUILT WITH CARE.</span></div>
+    <div className="hero-copy">
+      <p className="eyebrow hero-eyebrow"><span className="status-dot" /> FULLSTACK ENGINEER · TELANGANA, INDIA</p>
+      <h1 id="hero-title">
+        <span className="hero-hello">Hey, I&apos;m</span>
+        <span className="hero-name" aria-label="Shahid">
+          {"SHAHID".split("").map((letter, i) => <motion.span key={i} aria-hidden="true"
+            initial={reduced ? false : { y: 80, rotate: -12, opacity: 0 }}
+            animate={{ y: 0, rotate: 0, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 260, damping: 15, delay: .08 * i }}
+            whileHover={reduced ? undefined : { y: -12, rotate: i % 2 ? 6 : -6 }}>{letter}</motion.span>)}
+        </span>
+      </h1>
+      <p className="hero-description">I build web apps from the interface down to the database. Off the clock I&apos;m exploring game worlds, turning manga pages, deep in a fantasy series, or cooking.</p>
+      <nav className="start-menu" aria-label="Start menu">
+        {menu.map((item, index) => <Link key={item.href} href={item.href} data-sfx
+          ref={element => { items.current[index] = element; }}
+          onPointerEnter={event => { if (event.pointerType === "mouse") event.currentTarget.focus({ preventScroll: true }); }}
+          onKeyDown={event => {
+            if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+            event.preventDefault();
+            move(index + (event.key === "ArrowDown" ? 1 : -1));
+          }}>
+          <span className="menu-caret" aria-hidden="true">▶</span><strong>{item.label}</strong><small>{item.hint}</small>
+        </Link>)}
+      </nav>
+      <p className="hero-links"><a href={SOCIALS.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={SOCIALS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
+    </div>
+    <div className="hero-stage">
+      <span className="hero-vertical" lang="ja" aria-hidden="true">冒険の書</span>
+      <Camp />
+      <p className="hero-caption">Every good adventure needs a save point.</p>
+    </div>
   </section>;
 }
