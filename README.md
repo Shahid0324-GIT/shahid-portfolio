@@ -4,7 +4,7 @@ A personal fullstack engineering portfolio built with Next.js 16, React 19, Type
 
 The design is a "save file": manga panels, game menus and an original campfire scene, with an ink-on-paper light theme and a night-camp dark theme. It draws on gaming, manga, fantasy books and cooking.
 
-Interactive pieces include the campfire, a keyboard-friendly start menu, a four panel comic, a skills inventory, stacked project quests, a game library, a manga stack, a bookshelf, a cooking pot, achievement toasts and a hidden cheat code. A brief intro cycles the owner's name through English, Arabic and Japanese once per tab session. All motion is built with CSS, canvas and Framer Motion. Illustrations and pixel sprites are original; cover art belongs to its publishers (see `public/projects/SOURCES.md`).
+Interactive pieces include the campfire, a keyboard-friendly start menu, a four panel comic, a skills inventory, stacked project quests, tabbed hobby shelves (games, manga, books, a cooking pot, Star Wars and Marvel) with themed pop-up animations, achievement toasts and a hidden cheat code, a music player with a track list, and Byte, a faceless robot guide you can chat with. A brief intro cycles the owner's name through English, Arabic and Japanese once per tab session. All motion is built with CSS, canvas and Framer Motion. Illustrations and pixel sprites are original; cover art belongs to its publishers (see `public/projects/SOURCES.md`).
 
 ## Run locally
 
@@ -22,6 +22,30 @@ bun run build
 bun run lint
 ```
 
+## Byte, the guide bot
+
+Byte answers questions about the portfolio with Google's Gemini API. It needs one server-side
+variable, in `.env.local` locally and in the project settings on the host:
+
+```sh
+GOOGLE_GEMINI_KEY=your-key
+```
+
+Without it, Byte says it is not set up and the rest of the site works as usual.
+
+- Nothing is sent until a visitor clicks the bot and accepts the notice, which says that the
+  free tier lets Google keep and review messages, and asks for visitors of 18 or older.
+- `app/api/chat/route.ts` tries `gemini-3.8-flash`, then `gemini-3.6-flash`, then
+  `gemini-3.5-flash-lite`, moving on when a model is busy.
+- Limits: 10 messages a day per browser, 30 per network address, 150 for the whole site,
+  4 a minute, 240 characters a question, and only the last few messages are sent along.
+  The browser count is a signed cookie. The other counts are kept in memory, so they restart
+  with the server; Google's own quota is the hard limit.
+- Requests from the European Economic Area, Switzerland and the United Kingdom are refused,
+  because [Google's terms](https://ai.google.dev/gemini-api/terms) require a paid tier there.
+  This uses the country header that Vercel adds; other hosts need their own check.
+- "Play ..." requests that match a song are answered in the browser and cost nothing.
+
 ## Content and structure
 
 The navigation links between the full portfolio and a shareable `/resume` view. The resume view uses the same work history, skills, project links and contact data in a monochrome grid layout over a fixed background, with native scrolling, a PDF download and print styles.
@@ -29,6 +53,9 @@ The navigation links between the full portfolio and a shareable `/resume` view. 
 - `utils/constants.ts`: personal details, social links, work history, and project links.
 - `utils/project-details.ts`: project narratives, preview images, categories, and source-link availability.
 - `utils/hobbies.ts`: games (with an optional personal `note` for each), manga, books, ingredients and side-quest repositories.
+- `utils/screen.ts`: watched Star Wars and Marvel titles.
+- `utils/tracks.ts`: up to three songs for each game, manga, book series, film and show. `utils/library.ts` groups them, `components/NowPlaying.tsx` plays them and `components/music/Library.tsx` is the track list.
+- `components/guide/`: the bot and its chat window. `utils/chat-prompt.ts` builds what it knows from the files above.
 - `utils/game.ts`: achievement names and messages.
 - `utils/skill-groups.ts`: complete categorized skills; existing icon definitions are shared from `utils/constants.ts`.
 - `app/page.tsx`: hero, character sheet, inventory, quests, off the clock, experience, and contact.
@@ -37,7 +64,8 @@ The navigation links between the full portfolio and a shareable `/resume` view. 
 - `app/globals.css`: shared design tokens, light/dark themes and project page styles.
 - `app/header.css`: the portfolio and resume navigation bars.
 - `app/resume.css`: the resume grid, sprites and print styles.
-- `app/game.css`: styles and animations for the save-file design.
+- `app/game.css`: styles and animations for the save-file design, the player and the track list.
+- `app/chat.css`: the guide bot.
 - `app/opengraph-image.tsx`: generated PNG for social sharing.
 - `public/projects/`: project screenshots and image provenance notes.
 - `public/resume.pdf`: the owner's existing resume.
@@ -52,7 +80,7 @@ To update an image, replace the file in `public/projects/` and edit its entry in
 
 ## Accessibility and performance
 
-The intro can be skipped with a tap, and there is no visitor-location request. Navigation includes a skip link, keyboard focus states, a mobile menu, and theme controls. Experience highlights use native disclosure elements. Lenis smooths page scrolling and same-page section links, while native touch scrolling is preserved. Reduced-motion preferences disable scroll smoothing and transitions.
+The intro can be skipped with a tap, and pages make no visitor-location request. Navigation includes a skip link, keyboard focus states, a mobile menu, and theme controls. Experience highlights use native disclosure elements. Lenis smooths page scrolling and same-page section links, while native touch scrolling is preserved. Reduced-motion preferences disable scroll smoothing and transitions.
 
 Project images use Next.js image optimization. The homepage and project pages are prerendered.
 

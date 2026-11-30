@@ -19,13 +19,23 @@ Reverse ATS has no screenshot, so it uses an original illustration labelled as a
 
 ## Cover art
 
-Game, manga and book covers are **copyrighted by their publishers and are not free-licensed**.
+Covers and posters are **copyrighted by their publishers and studios and are not free-licensed**.
 They are shown to name favourite works, loaded from these services at view time, and not
-stored in this repository. The addresses are in `utils/hobbies.ts`.
+stored in this repository. The addresses are in `utils/hobbies.ts` and `utils/screen.ts`.
 
 | Covers | Service |
 | --- | --- |
 | Games | Steam store artwork (cdn.cloudflare.steamstatic.com) |
-| Genshin Impact, Honkai: Star Rail icons | Apple App Store (mzstatic.com) |
+| Genshin Impact, Honkai: Star Rail key art | Apple App Store (mzstatic.com) |
+| Rayman Legends, Metroid Dread | Wikipedia (upload.wikimedia.org) |
 | Manga | AniList (s4.anilist.co) |
-| Books | Open Library Covers (covers.openlibrary.org) |
+| Books | Open Library Covers (covers.openlibrary.org); nine from Apple Books (mzstatic.com) |
+| Films and specials | Wikipedia (upload.wikimedia.org) |
+| Series | TVMaze (static.tvmaze.com), data from tvmaze.com |
+
+## Music
+
+No audio is stored here. Headline songs load YouTube's player (youtube-nocookie.com) with
+an upload by the artist, label or publisher. Other songs, and any a visitor chooses to hear
+that way, play as 30-second previews from Apple's catalogue, with a link to the full song.
+Nothing from either service loads until a visitor taps. The list is in `utils/tracks.ts`.

@@ -118,7 +118,6 @@ export default function Camp() {
         <g className="camp-breathe" stroke="var(--outline)" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round">
           <path d="M84 556 Q86 446 138 396 Q150 336 198 330 Q250 332 256 392 Q298 440 300 556Z" fill="var(--cloak)" />
           <path d="M162 398 Q158 356 198 350 Q240 352 236 396 Q222 428 198 430 Q174 426 162 398Z" fill="var(--cloak-shade)" />
-          <path d="M180 388 q8 6 16 0 M208 388 q8 6 16 0" fill="none" stroke="var(--eye)" strokeWidth="4" />
           <path d="M136 440 Q118 520 124 556" fill="none" />
           <path d="M206 478 L262 458 L268 506 L212 528Z" fill="var(--page)" />
           <path d="M206 478 L160 452 L158 500 L212 528Z" fill="var(--page)" />
@@ -149,8 +148,8 @@ export default function Camp() {
     <button type="button" className="camp-rest" onClick={rest} data-sfx data-cursor="REST">
       <span aria-hidden="true">焚火</span> Rest at the fire
     </button>
-    <a className="camp-spot spot-book" href="#bookshelf" data-cursor="READ">Currently: lost in a book</a>
-    <a className="camp-spot spot-pot" href="#kitchen" data-cursor="COOK">Something is cooking</a>
+    <a className="camp-spot spot-book" href="#offclock" data-tab="books" data-cursor="READ">Currently: lost in a book</a>
+    <a className="camp-spot spot-pot" href="#offclock" data-tab="kitchen" data-cursor="COOK">Something is cooking</a>
     {flare > 0 && <span key={flare} className="camp-saved" aria-hidden="true">GAME SAVED</span>}
   </motion.div>;
 }

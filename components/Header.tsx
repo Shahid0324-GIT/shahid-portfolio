@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -86,7 +87,7 @@ export default function Header() {
   }, [pathname, isResume, navigation]);
 
   const brand = <Link href="/" className="wordmark" aria-label="Shahid home" onClick={() => setOpen(false)}>
-    {!isResume && <i aria-hidden="true">書</i>}<span>shahid<b>.</b></span>
+    {!isResume && <Image className="brand-mark" src="/logo.svg" alt="" width={36} height={36} unoptimized />}<span>shahid<b>.</b></span>
   </Link>;
   // In the portfolio a marker slides to whichever item is hovered or in view.
   const marked = hovered || active;

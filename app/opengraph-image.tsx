@@ -34,7 +34,6 @@ const scene = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="512" 
 <g stroke="#17141f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
 <path d="M84 556Q86 446 138 396Q150 336 198 330Q250 332 256 392Q298 440 300 556Z" fill="#c8261d"/>
 <path d="M162 398Q158 356 198 350Q240 352 236 396Q222 428 198 430Q174 426 162 398Z" fill="#3a2230"/>
-<path d="M180 388q8 6 16 0M208 388q8 6 16 0" fill="none" stroke="#ffe9a8" stroke-width="4"/>
 <path d="M136 440Q118 520 124 556" fill="none"/>
 <path d="M206 478L262 458L268 506L212 528Z" fill="#fffaf0"/>
 <path d="M206 478L160 452L158 500L212 528Z" fill="#fffaf0"/>

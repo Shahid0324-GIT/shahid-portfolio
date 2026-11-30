@@ -4,7 +4,10 @@ import "./globals.css";
 import "./game.css";
 import "./header.css";
 import "./resume.css";
+import "./chat.css";
 import GameLayer from "@/components/game/GameLayer";
+import NowPlaying from "@/components/NowPlaying";
+import Guide from "@/components/guide/Guide";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import HeaderClient from "@/components/Header";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -36,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Mohammed Jameel Shahid | Portfolio",
     description:
-      "Fullstack engineer who builds web apps with Next.js and Python, and loves games, manga, books and cooking.",
+      "Fullstack engineer who builds web apps with Next.js and Python, and loves games, manga, books, cooking, Star Wars and Marvel.",
     url: "https://shahid-portfolio-coral.vercel.app",
     siteName: "Mohammed Jameel Shahid Portfolio",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Mohammed Jameel Shahid, fullstack engineer" }],
@@ -77,6 +80,8 @@ export default function RootLayout({
           <HeaderClient />
           {children}
           <GameLayer />
+          <NowPlaying />
+          <Guide />
         </ThemeProvider>
       </body>
     </html>

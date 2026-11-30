@@ -9,7 +9,7 @@ import { SOCIALS } from "@/utils/constants";
 const menu = [
   { label: "Start the quest", hint: "See my work", href: "#projects" },
   { label: "Character sheet", hint: "Who I am", href: "#about" },
-  { label: "Off the clock", hint: "Games, books, food", href: "#offclock" },
+  { label: "Off the clock", hint: "Books, manga, games", href: "#offclock" },
   { label: "Skip cutscene", hint: "Resume view", href: "/resume" },
 ];
 
@@ -31,7 +31,7 @@ export default function Hero() {
             whileHover={reduced ? undefined : { y: -12, rotate: i % 2 ? 6 : -6 }}>{letter}</motion.span>)}
         </span>
       </h1>
-      <p className="hero-description">I build web apps from the interface down to the database. Off the clock I&apos;m exploring game worlds, turning manga pages, deep in a fantasy series, or cooking.</p>
+      <p className="hero-description">I build web apps from the interface down to the database. Off the clock it&apos;s games, manga, fantasy books, cooking, Star Wars and Marvel.</p>
       <nav className="start-menu" aria-label="Start menu">
         {menu.map((item, index) => <Link key={item.href} href={item.href} data-sfx
           ref={element => { items.current[index] = element; }}

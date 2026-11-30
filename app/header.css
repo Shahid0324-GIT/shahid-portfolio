@@ -4,8 +4,8 @@
 .nav-brand { display: flex; align-items: center; gap: 12px; }
 .wordmark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display), sans-serif; font-size: 21px; line-height: 1; }
 .wordmark b { color: var(--primary); font-weight: 400; }
-.wordmark i { width: 34px; height: 34px; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); border: 2px solid var(--ink); border-radius: 6px; font-style: normal; font-size: 16px; rotate: -6deg; transition: rotate .3s cubic-bezier(.3, 2.4, .5, 1); }
-.wordmark:hover i { rotate: 8deg; }
+.brand-mark { width: 36px; height: 36px; border: 2px solid var(--ink); border-radius: 8px; image-rendering: pixelated; rotate: -6deg; transition: rotate .3s cubic-bezier(.3, 2.4, .5, 1); }
+.wordmark:hover .brand-mark { rotate: 8deg; }
 .desktop-nav { display: flex; align-items: center; gap: 4px; }
 .desktop-nav a { position: relative; }
 .header-actions { display: flex; align-items: center; gap: 10px; }

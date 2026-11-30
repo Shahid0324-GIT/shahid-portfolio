@@ -21,7 +21,7 @@ export default function About() {
           <div><dt>Name</dt><dd>{DATA.name}</dd></div>
           <div><dt>Class</dt><dd>{DATA.role}</dd></div>
           <div><dt>Origin</dt><dd>{DATA.location}</dd></div>
-          <div><dt>Passives</dt><dd>Gamer · Manga reader · Fantasy nerd · Cook</dd></div>
+          <div><dt>Passives</dt><dd>Gamer · Manga reader · Fantasy nerd · Cook · Star Wars &amp; Marvel fan</dd></div>
         </dl>
         <p>I bring interfaces, APIs and data together to build software that feels simple, even when the engineering behind it isn&apos;t.</p>
         <p>My work spans AI-powered platforms, real-time systems and developer tools. I care about how a page feels, how an API behaves, and what happens when a system grows.</p>
