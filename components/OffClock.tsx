@@ -10,6 +10,7 @@ import Bookshelf from "@/components/offclock/Bookshelf";
 import CookingPot from "@/components/offclock/CookingPot";
 import ScreenShelf from "@/components/offclock/ScreenShelf";
 import Burst, { BurstKind } from "@/components/offclock/Burst";
+import DoomsdayClock from "@/components/offclock/DoomsdayClock";
 import { AchievementId, unlock } from "@/utils/game";
 import { clearPendingTab, pendingTab, TAB_EVENT } from "@/utils/nav";
 
@@ -66,6 +67,7 @@ export default function OffClock() {
       <ChapterHead episode="第五話" label="Off the clock" id="off-title" title="Side of me that doesn't ship">
         Fantasy books, manga, games, a stove and two film universes. Pick a tab.
       </ChapterHead>
+      <DoomsdayClock />
       <div ref={top} className="hobby-top" />
       <div className="hobby-dock">
       <div className="hobby-tabs panel" role="tablist" aria-label="Hobbies">{tabs.map((tab, index) =>

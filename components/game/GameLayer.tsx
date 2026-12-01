@@ -11,6 +11,15 @@ const SOUNDS = ["ドン!", "バン!", "キラッ", "シュッ", "ポン!"];
 
 type Burst = { id: number; x: number; y: number; word: string };
 
+// Achievements are remembered in this browser, so each one is announced only once.
+const SEEN_KEY = "shahid-achievements";
+const saved = (): AchievementId[] => {
+  try {
+    const list: unknown = JSON.parse(localStorage.getItem(SEEN_KEY) ?? "[]");
+    return Array.isArray(list) ? list.filter((id): id is AchievementId => Object.hasOwn(ACHIEVEMENTS, id)) : [];
+  } catch { return []; }
+};
+
 export default function GameLayer() {
   const isResume = usePathname() === "/resume";
   // The resume view stays quiet for quick reading.
@@ -28,8 +37,11 @@ function Layer() {
   useEffect(() => {
     const onUnlock = (event: Event) => {
       const id = (event as CustomEvent<AchievementId>).detail;
+      // Read each time, so another open tab's progress counts too.
+      saved().forEach(item => seen.current.add(item));
       if (seen.current.has(id)) return;
       seen.current.add(id);
+      try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seen.current])); } catch { /* Without storage it is remembered for this visit. */ }
       const number = seen.current.size;
       setQueue(list => [...list, { id, number }]);
     };

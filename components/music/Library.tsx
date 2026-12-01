@@ -12,7 +12,7 @@ import { TRACKS } from "@/utils/tracks";
 export default function Library({ from }: { from: string }) {
   const playing = useTrack();
   const reduced = useReducedMotion();
-  const [shelf, setShelf] = useState<Shelf>(() => SHELVES.find(item => item.id === from)?.id ?? (playing ? shelfOf(playing) : "game"));
+  const [shelf, setShelf] = useState<Shelf>(() => SHELVES.find(item => item.id === from)?.id ?? SHELVES.find(item => playing && item.id === shelfOf(playing))?.id ?? "game");
   const [query, setQuery] = useState("");
   const panel = useRef<HTMLElement>(null);
   const list = useRef<HTMLDivElement>(null);

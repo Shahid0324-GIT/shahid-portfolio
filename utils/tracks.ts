@@ -2,7 +2,9 @@
 // Nothing is stored in this repo; each track loads from those services when played.
 // A key is "shelf:title" for the first song and "shelf:title#1" and so on for the rest.
 
-export type Track = { title: string; artist: string; youtube?: string; short?: boolean; preview?: string; apple?: string };
+import { beforeDoomsday, DOOMSDAY_KEY } from "@/utils/doomsday";
+
+export type Track = { title: string; artist: string; youtube?: string; short?: boolean; live?: boolean; preview?: string; apple?: string };
 
 export const TRACKS: Record<string, Track> = {
   "game:Elden Ring": { title: "Limgrave", artist: "Elden Ring Original Soundtrack", youtube: "jZbBRLkRmSU", preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/37/64/3c/37643cea-6b2e-064d-d589-8ee622fde560/mzaf_11373088326017091490.plus.aac.p.m4a", apple: "https://music.apple.com/us/album/limgrave/1642388048?i=1642388288" },
@@ -523,3 +525,6 @@ export const TRACKS: Record<string, Track> = {
   "mcu:VisionQuest#1": { title: "Fire", artist: "Deo Volente", preview: "https://audio-ssl.itunes.apple.com/itunes-assets/Music/90/9e/8f/mzm.uvqsijyq.aac.p.m4a", apple: "https://music.apple.com/us/album/fire/6421466?i=6421439" },
   "mcu:VisionQuest#2": { title: "Trapped", artist: "Mick Giacchino", preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b4/b7/26/b4b72615-edac-4efd-1716-691672420fb8/mzaf_8928159142557607080.plus.aac.p.m4a", apple: "https://music.apple.com/us/album/trapped/6832798187?i=6832798188" },
 };
+
+// Marvel's own countdown stream, offered until the film is out.
+if (beforeDoomsday()) TRACKS[DOOMSDAY_KEY] = { title: "Doomsday Clock", artist: "Marvel Entertainment, live", youtube: "f17J3AXVK5w", live: true };

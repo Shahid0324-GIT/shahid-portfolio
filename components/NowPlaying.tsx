@@ -169,7 +169,7 @@ export default function NowPlaying() {
       transition={{ type: "spring", stiffness: 300, damping: 26 }}>
       <div className="player-head">
         <span className={"equalizer" + (slim && paused ? " is-still" : "")} aria-hidden="true"><i /><i /><i /><i /></span>
-        <p aria-live="polite"><strong>{track.title}</strong><span>{phone ? `${songs.indexOf(key) + 1} of ${songs.length} · ${track.artist}` : track.artist}</span></p>
+        <p aria-live="polite"><strong>{track.title}</strong><span>{phone && !track.live ? `${songs.indexOf(key) + 1} of ${songs.length} · ${track.artist}` : track.artist}</span></p>
         {phone && <>
           {track.youtube && track.preview && <button type="button" className="player-full" onClick={() => setVideo(value => !value)}>
             {slim ? <><VideoIcon size={15} aria-hidden="true" />Full song</> : <><Minimize2 size={14} aria-hidden="true" />Slim</>}
@@ -180,9 +180,12 @@ export default function NowPlaying() {
       </div>
       {slim ? <Slim track={track} paused={paused} setPaused={setPaused} onPrevious={previous} onNext={next} /> : <>
       <div className="player-controls">
-        <button type="button" onClick={previous} aria-label="Previous song" title="Previous"><SkipBack size={16} /></button>
-        <button type="button" onClick={next} aria-label="Next song" title="Next"><SkipForward size={16} /></button>
-        <p><strong>{nameOf(key)}</strong><span>Song {songs.indexOf(key) + 1} of {songs.length}</span></p>
+        {/* A live stream has nothing to skip to. */}
+        {track.live ? <p><strong>Avengers: Doomsday</strong><span>Live countdown on YouTube</span></p> : <>
+          <button type="button" onClick={previous} aria-label="Previous song" title="Previous"><SkipBack size={16} /></button>
+          <button type="button" onClick={next} aria-label="Next song" title="Next"><SkipForward size={16} /></button>
+          <p><strong>{nameOf(key)}</strong><span>Song {songs.indexOf(key) + 1} of {songs.length}</span></p>
+        </>}
         {!phone && listButton}
         {!phone && track.youtube && <>
           <button type="button" onClick={() => resize(-1)} disabled={size === 0} aria-label="Make the player smaller" title="Smaller"><Minus size={16} /></button>
