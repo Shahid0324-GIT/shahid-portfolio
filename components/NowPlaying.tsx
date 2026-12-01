@@ -7,6 +7,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ListMusic, Minimize2, Minus, Pause, Play, Plus, SkipBack, SkipForward, Video as VideoIcon, X } from "lucide-react";
 import { groupOf, GROUPS, nameOf, neighbour } from "@/utils/library";
 import { closeLibrary, openLibrary, setTrack, useLibrary, useTrack } from "@/utils/music";
+import { clearFrame, reportFrame } from "@/utils/doomsday-time";
 import { Track, TRACKS } from "@/utils/tracks";
 
 // The track list is only downloaded when someone opens it.
@@ -84,6 +85,8 @@ function Video({ track, onEnd }: { track: Track; onEnd: () => void }) {
       heard = true;
       try {
         const { event: type, info } = JSON.parse(event.data);
+        // The countdown follows the picture while the live clock plays.
+        if (track.live && typeof info?.mediaReferenceTime === "number") reportFrame(info.mediaReferenceTime);
         // 0 means the video has ended.
         if (!ended && (type === "onStateChange" ? info : info?.playerState) === 0) { ended = true; onEnd(); }
       } catch { /* Not a player message. */ }
@@ -94,8 +97,8 @@ function Video({ track, onEnd }: { track: Track; onEnd: () => void }) {
       if (heard) return clearInterval(greet);
       frame.current?.contentWindow?.postMessage(JSON.stringify({ event: "listening", channel: "widget" }), YOUTUBE);
     }, 500);
-    return () => { clearInterval(greet); window.removeEventListener("message", onMessage); };
-  }, [onEnd]);
+    return () => { clearInterval(greet); window.removeEventListener("message", onMessage); clearFrame(); };
+  }, [onEnd, track.live]);
 
   // YouTube needs the player visible, at least 200px tall, and told which site embeds it.
   return <iframe ref={frame} className="player-video" title={`${track.title} by ${track.artist}`} src={`${YOUTUBE}/embed/${track.youtube}?autoplay=1&playsinline=1&rel=0&enablejsapi=1`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />;

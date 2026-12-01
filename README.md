@@ -64,7 +64,7 @@ The navigation links between the full portfolio and a shareable `/resume` view. 
 - `utils/tracks.ts`: a short playlist for each game, manga, book series, film and show. `utils/library.ts` groups them, `components/NowPlaying.tsx` plays them and `components/music/Library.tsx` is the track list.
 - `components/guide/`: the bot and its chat window. `utils/answers.ts` and `utils/matcher.worker.ts` answer on the device; `utils/chat-prompt.ts` builds what Gemini knows from the files above.
 - `utils/game.ts`: achievement names and messages. Each is announced once per browser.
-- `utils/doomsday.ts`: the Avengers: Doomsday countdown and when it disappears (`components/offclock/DoomsdayClock.tsx`).
+- `utils/doomsday.ts`: the Avengers: Doomsday countdown and when it disappears (`components/offclock/DoomsdayClock.tsx`). `utils/doomsday-time.ts` keeps it in step with Marvel's live video, using `app/api/time` to correct a wrong device clock.
 - `utils/skill-groups.ts`: complete categorized skills; existing icon definitions are shared from `utils/constants.ts`.
 - `app/page.tsx`: hero, character sheet, inventory, quests, off the clock, experience, and contact.
 - `app/resume/page.tsx`: simplified professional overview for recruiters.

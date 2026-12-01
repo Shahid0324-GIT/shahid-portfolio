@@ -1,24 +1,25 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { Square, Volume2 } from "lucide-react";
-import { beforeDoomsday, DOOMSDAY, DOOMSDAY_KEY } from "@/utils/doomsday";
+import { DOOMSDAY_KEY } from "@/utils/doomsday";
+import { correctClock, secondsLeft } from "@/utils/doomsday-time";
 import { toggleTrack, useTrack } from "@/utils/music";
 
-const everySecond = (tick: () => void) => {
-  const timer = setInterval(tick, 1000);
+// Checked several times a second, so each digit changes when the video's does.
+const often = (tick: () => void) => {
+  const timer = setInterval(tick, 200);
   return () => clearInterval(timer);
 };
-const second = () => Math.floor(Date.now() / 1000);
 
 /** Counts down to the film, and offers the sound of Marvel's live clock. */
 export default function DoomsdayClock() {
   // Nothing is drawn on the server, where the time would already be out of date.
-  const now = useSyncExternalStore(everySecond, second, () => null);
+  const left = useSyncExternalStore(often, secondsLeft, () => null);
   const playing = useTrack() === DOOMSDAY_KEY;
-  if (now === null || !beforeDoomsday(now * 1000)) return null;
+  useEffect(() => { correctClock(); }, []);
+  if (left === null || left <= 0) return null;
 
-  const left = Math.ceil(DOOMSDAY / 1000) - now;
   const parts = [
     ["days", Math.floor(left / 86400)],
     ["hours", Math.floor(left / 3600) % 24],
