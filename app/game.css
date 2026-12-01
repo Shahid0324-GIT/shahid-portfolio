@@ -28,7 +28,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 
 /* Hero */
 .hero { position: relative; max-width: 1440px; margin: 0 auto; min-height: 100svh; padding: 120px 6% 70px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: 6%; align-items: center; }
-.hero::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background-image: radial-gradient(var(--ink) 1.2px, transparent 1.4px); background-size: 11px 11px; opacity: .2; mask-image: linear-gradient(115deg, #000, transparent 38%, transparent 70%, #000); }
 .eyebrow.hero-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; font-size: 11px; }
 .status-dot { width: 8px; height: 8px; background: var(--primary); display: inline-block; rotate: 45deg; }
 .hero h1 { line-height: 1; }
@@ -636,3 +635,9 @@ button.poster { display: block; width: 100%; padding: 0; background: transparent
   .doomsday button { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .doomsday-digits strong { animation: none !important; } }
+
+/* Screentone dots behind the whole portfolio. The resume view keeps its own grid. */
+body:not(:has(.resume-page)), .off-section { --dots: color-mix(in srgb, var(--ink) 17%, transparent); background-image: radial-gradient(var(--dots) 1.2px, transparent 1.4px); background-size: 11px 11px; }
+.contact-section { background-image: radial-gradient(#ffffff12 1.2px, transparent 1.4px); background-size: 11px 11px; }
+/* The night theme needs stronger dots to show at all. */
+.dark body:not(:has(.resume-page)), .dark .off-section { --dots: color-mix(in srgb, var(--ink) 32%, transparent); }
