@@ -1,11 +1,38 @@
 /* Byte, the guide bot, and its chat window. */
 
-.byte-toggle { position: fixed; z-index: 76; right: 16px; bottom: 16px; display: grid; justify-items: center; padding: 0; background: transparent; border: 0; border-radius: 14px; transition: translate .2s cubic-bezier(.3, 2, .5, 1); }
+.byte-dock { position: fixed; z-index: 76; right: 16px; bottom: 16px; display: flex; align-items: flex-end; gap: 6px; pointer-events: none; }
+.byte-toggle { position: relative; pointer-events: auto; display: grid; justify-items: center; padding: 0; background: transparent; border: 0; border-radius: 14px; transition: translate .2s cubic-bezier(.3, 2, .5, 1); }
 .byte-toggle:hover { translate: 0 -5px; }
 .byte-hint { position: absolute; right: 70px; top: 18px; padding: 7px 12px; white-space: nowrap; background: var(--surface); border: 2px solid var(--ink); border-radius: 14px 14px 2px 14px; font-family: var(--font-hand), cursive; font-size: 13px; opacity: 0; translate: 8px 0; pointer-events: none; transition: opacity .2s, translate .2s; }
 .byte-toggle:hover .byte-hint, .byte-toggle:focus-visible .byte-hint { opacity: 1; translate: 0 0; }
 
 .byte-sprite { display: block; overflow: visible; flex-shrink: 0; }
+.byte-greeting { position: relative; pointer-events: auto; max-width: 220px; margin-bottom: 44px; background: var(--surface); border: 3px solid var(--ink); border-radius: 16px 16px 3px 16px; box-shadow: 4px 4px 0 var(--ink); transform-origin: bottom right; }
+.byte-greeting button { padding: 10px 14px; background: transparent; border: 0; font-family: var(--font-hand), cursive; font-size: 14px; line-height: 1.4; text-align: left; }
+.byte-greeting .byte-greeting-close { position: absolute; top: -11px; left: -11px; width: 22px; height: 22px; display: grid; place-items: center; padding: 0; background: var(--surface); border: 2px solid var(--ink); border-radius: 50%; }
+
+/* Small tricks, one at a time. */
+.byte-toggle[data-trick="hop"] .byte-sprite { animation: byte-hop .9s ease-out; }
+.byte-toggle[data-trick="spin"] .byte-sprite { animation: byte-spin 1s ease-in-out; }
+.byte-toggle[data-trick="wiggle"] .byte-sprite { transform-origin: 50% 90%; animation: byte-wiggle .9s ease-in-out; }
+.byte-toggle[data-trick="clap"] .byte-pad.is-left { animation: byte-clap-left .45s ease-in-out 3; }
+.byte-toggle[data-trick="clap"] .byte-pad.is-right { animation: byte-clap-right .45s ease-in-out 3; }
+.byte-toggle[data-trick="cheer"] .byte-sprite { animation: byte-hop .8s ease-out 3; }
+.byte-toggle[data-trick="cheer"] .byte-antenna { animation: byte-blink .2s steps(2) infinite; }
+.byte-toggle[data-trick="cheer"] .byte-pad { animation: byte-raise .4s ease-in-out infinite alternate; }
+.byte-sparks { position: absolute; left: 50%; top: 42%; pointer-events: none; }
+.byte-sparks i { position: absolute; width: 8px; height: 8px; margin: -4px; background: #ffd36b; border: 1.5px solid #17141f; opacity: 0; animation: byte-spark .9s ease-out 2; }
+.byte-sparks i:nth-child(3n) { background: #6fe6ff; }
+.byte-sparks i:nth-child(3n + 1) { background: var(--primary); }
+@keyframes byte-hop { 30% { translate: 0 -18px; scale: .96 1.05; } 55% { translate: 0 0; scale: 1.08 .92; } 75% { translate: 0 -6px; scale: 1; } }
+@keyframes byte-spin { 50% { translate: 0 -10px; } from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+@keyframes byte-wiggle { 20% { rotate: -12deg; } 40% { rotate: 10deg; } 60% { rotate: -7deg; } 80% { rotate: 4deg; } }
+@keyframes byte-clap-left { 50% { transform: translate(17px, -3px); } }
+@keyframes byte-clap-right { 50% { transform: translate(-17px, -3px); } }
+@keyframes byte-raise { to { transform: translateY(-14px); } }
+@keyframes byte-spark { 0% { opacity: 1; transform: rotate(var(--angle)) translateY(-18px) scale(1); } 100% { opacity: 0; transform: rotate(var(--angle)) translateY(-70px) scale(.4); } }
+.byte-percent { font-family: var(--font-jetbrains-mono), monospace; font-size: 12px; font-weight: 700; }
+
 .byte-shell { fill: #fbf8ef; stroke: #17141f; stroke-width: 3.5; }
 .byte-line { fill: none; stroke: #17141f; stroke-width: 3.5; }
 .byte-screen { fill: #17141f; }
@@ -39,13 +66,8 @@
 .byte-end { padding: 0; background: transparent; border: 0; color: var(--muted); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
 .byte-close { width: 32px; height: 32px; flex-shrink: 0; display: grid; place-items: center; padding: 0; background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; }
 
-.byte-notice { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; padding: 18px; font-size: 13px; line-height: 1.6; }
-.byte-notice h3 { font-size: 18px; }
-.byte-notice ul { margin: 0; padding-left: 18px; list-style: disc; color: var(--muted); }
-.byte-notice li + li { margin-top: 5px; }
-.byte-notice a, .byte-bubble a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
-.byte-notice .button { flex-shrink: 0; margin: 4px 5px 0 0; }
-.byte-decline { align-self: center; padding: 4px; background: transparent; border: 0; color: var(--muted); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.byte-bubble a, .byte-foot a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.byte-source { display: block; margin-top: 4px; font-size: 10px; color: var(--muted); }
 
 .byte-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 10px; padding: 14px; }
 .byte-bubble { flex-shrink: 0; max-width: 86%; padding: 9px 13px; border: 2px solid var(--ink); font-size: 13.5px; line-height: 1.55; overflow-wrap: anywhere; }
@@ -64,7 +86,7 @@
 .byte-form input:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
 .byte-form button { width: 44px; flex-shrink: 0; display: grid; place-items: center; padding: 0; background: var(--primary); color: var(--on-primary); border: 2px solid var(--ink); border-radius: 8px; }
 .byte-form button:disabled { opacity: .45; cursor: not-allowed; }
-.byte-foot { padding: 0 12px 8px; font-size: 10.5px; color: var(--muted); }
+.byte-foot { padding: 0 12px 8px; font-size: 10.5px; line-height: 1.4; color: var(--muted); }
 
 /* Achievement pop-ups sit above the bot, and move to the top while the chat is open. */
 .toast-region { bottom: 132px; }
@@ -72,14 +94,17 @@ body:has(.byte-panel) .toast-region { top: 84px; bottom: auto; }
 
 @media (max-width: 760px) {
   .toast-region { top: 84px; bottom: auto; }
-  .byte-toggle { right: 8px; bottom: 8px; }
+  .byte-dock { right: 8px; bottom: 8px; }
+  .byte-greeting { max-width: 190px; margin-bottom: 32px; }
+  .byte-greeting button { font-size: 12.5px; }
   .byte-toggle .byte-sprite { width: 58px; height: 68px; }
   .byte-hint { display: none; }
   .byte-panel { left: 10px; right: 10px; bottom: 10px; width: auto; height: min(560px, calc(100svh - 90px)); }
   /* The music player takes the bottom of the screen, so the bot moves above it. */
-  body:has(.now-playing) .byte-toggle { bottom: calc(var(--player-height, 290px) + 18px); }
-  body:has(.now-playing) .byte-panel { bottom: calc(var(--player-height, 290px) + 18px); height: max(300px, calc(100svh - var(--player-height, 290px) - 100px)); max-height: calc(100svh - 90px); }
+  body:has(.now-playing) .byte-dock { bottom: calc(var(--player-height, 130px) + 18px); }
+  body:has(.now-playing) .byte-panel { bottom: calc(var(--player-height, 130px) + 18px); height: max(300px, calc(100svh - var(--player-height, 130px) - 100px)); max-height: calc(100svh - 90px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .byte-sprite *, .byte-typing i { animation: none !important; }
+  .byte-sprite, .byte-sprite *, .byte-typing i { animation: none !important; }
+  .byte-sparks { display: none; }
 }

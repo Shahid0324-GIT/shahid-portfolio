@@ -349,10 +349,8 @@ button.poster { display: block; width: 100%; padding: 0; background: transparent
 /* Achievement pop-ups move up while the player takes the bottom of a narrow screen. */
 @media (max-width: 760px) {
   .now-playing, .now-playing[data-size] { left: 10px; right: 10px; bottom: 10px; width: auto; max-width: none; }
-  /* The player already spans the screen here, so the sizes change its height. */
-  .player-video { aspect-ratio: auto; height: 200px; transition: height .25s; }
-  .now-playing[data-size="m"] .player-video { height: 270px; }
-  .now-playing[data-size="l"] .player-video { height: min(360px, 52svh); }
+  /* 200px is the smallest video YouTube allows. */
+  .player-video { aspect-ratio: auto; height: 200px; }
   .player-head { gap: 8px; }
   .player-head button { width: 32px; height: 32px; }
   body:has(.now-playing) .toast-region { top: 84px; bottom: auto; }
@@ -405,6 +403,18 @@ button.poster { display: block; width: 100%; padding: 0; background: transparent
   /* The list sits above the player so songs can still be controlled. */
   body:has(.now-playing) .tracklist { bottom: calc(var(--player-height, 340px) + 16px); }
   .player-controls { gap: 5px; }
+  .player-links { padding: 6px 12px; }
+  .player-head { padding: 8px 8px 8px 12px; }
+  .player-head .player-full { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 0 10px; font-size: 12px; white-space: nowrap; }
+  .player-slim { display: flex; align-items: center; gap: 6px; padding: 0 8px 8px 12px; }
+  .player-slim button { width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; padding: 0; background: transparent; border: 1px solid #ffffff33; border-radius: 6px; color: inherit; }
+  .player-slim button.is-main { width: 40px; background: #ffd36b; border-color: #ffd36b; color: #17141f; }
+  .player-progress { flex: 1; min-width: 0; padding-left: 4px; }
+  .player-bar { display: block; height: 5px; overflow: hidden; background: #ffffff26; border-radius: 3px; }
+  .player-bar i { display: block; height: 100%; background: #ffd36b; transition: width .25s linear; }
+  .player-progress p { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; font-size: 10px; color: #b2abcc; white-space: nowrap; }
+  .player-progress p span { overflow: hidden; text-overflow: ellipsis; }
+  .player-progress a { color: #f5f1ff; text-decoration: underline; text-underline-offset: 2px; }
   /* One scrolling row leaves more room for songs on short screens. */
   .tracklist-head { padding: 10px; }
   .tracklist-shelves { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }

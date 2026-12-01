@@ -24,7 +24,14 @@ bun run lint
 
 ## Byte, the guide bot
 
-Byte answers questions about the portfolio with Google's Gemini API. It needs one server-side
+Byte first tries to answer on the visitor's own device. After the page loads, a background
+thread downloads a small sentence model (all-MiniLM-L6-v2, about 23 MB, from Hugging Face)
+and the ONNX runtime (about 4 MB compressed, served by the site). The browser keeps both.
+Commands and named things are handled by rules, other questions are matched by meaning to
+prepared answers in `utils/answers.ts`, and the download is skipped on data-saver and 2G
+connections until the chat is opened. The conversation is kept in the browser for a week.
+
+Questions Byte cannot answer itself go to Google's Gemini API. That needs one server-side
 variable, in `.env.local` locally and in the project settings on the host:
 
 ```sh
@@ -33,8 +40,8 @@ GOOGLE_GEMINI_KEY=your-key
 
 Without it, Byte says it is not set up and the rest of the site works as usual.
 
-- Nothing is sent until a visitor clicks the bot and accepts the notice, which says that the
-  free tier lets Google keep and review messages, and asks for visitors of 18 or older.
+- A note under the chat box says which questions go to Google, and that the free tier lets
+  Google keep and review them.
 - `app/api/chat/route.ts` tries `gemini-3.8-flash`, then `gemini-3.6-flash`, then
   `gemini-3.5-flash-lite`, moving on when a model is busy.
 - Limits: 10 messages a day per browser, 30 per network address, 150 for the whole site,
@@ -44,7 +51,7 @@ Without it, Byte says it is not set up and the rest of the site works as usual.
 - Requests from the European Economic Area, Switzerland and the United Kingdom are refused,
   because [Google's terms](https://ai.google.dev/gemini-api/terms) require a paid tier there.
   This uses the country header that Vercel adds; other hosts need their own check.
-- "Play ..." requests that match a song are answered in the browser and cost nothing.
+- Answers given on the device cost nothing and do not count towards any limit.
 
 ## Content and structure
 
@@ -55,7 +62,7 @@ The navigation links between the full portfolio and a shareable `/resume` view. 
 - `utils/hobbies.ts`: games (with an optional personal `note` for each), manga, books, ingredients and side-quest repositories.
 - `utils/screen.ts`: watched Star Wars and Marvel titles.
 - `utils/tracks.ts`: a short playlist for each game, manga, book series, film and show. `utils/library.ts` groups them, `components/NowPlaying.tsx` plays them and `components/music/Library.tsx` is the track list.
-- `components/guide/`: the bot and its chat window. `utils/chat-prompt.ts` builds what it knows from the files above.
+- `components/guide/`: the bot and its chat window. `utils/answers.ts` and `utils/matcher.worker.ts` answer on the device; `utils/chat-prompt.ts` builds what Gemini knows from the files above.
 - `utils/game.ts`: achievement names and messages.
 - `utils/skill-groups.ts`: complete categorized skills; existing icon definitions are shared from `utils/constants.ts`.
 - `app/page.tsx`: hero, character sheet, inventory, quests, off the clock, experience, and contact.

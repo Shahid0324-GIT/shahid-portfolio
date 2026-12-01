@@ -186,9 +186,8 @@ export async function POST(request: NextRequest) {
   if (!origin || URL.parse(origin)?.host !== request.headers.get("host")) return refuse(403, "Chat only works on this site.");
   if (Number(request.headers.get("content-length") ?? 0) > 8000) return refuse(413, "That message is too long.");
 
-  const payload = await request.json().catch(() => null) as { messages?: unknown; consent?: boolean } | null;
-  if (payload?.consent !== true) return refuse(403, "Please accept the chat notice first.");
-  const messages = readMessages(payload.messages);
+  const payload = await request.json().catch(() => null) as { messages?: unknown } | null;
+  const messages = readMessages(payload?.messages);
   if (!messages) return refuse(400, `Send a question of up to ${CHAT_LIMITS.input} characters.`);
 
   const key = process.env.GOOGLE_GEMINI_KEY!;
