@@ -25,8 +25,9 @@ function Screen({ mood, share }: { mood: Mood; share: number }) {
   if (mood === "music") return <g className="byte-note" fill="currentColor">
     <path d="M44 33l20-4v6l-15 3v16h-5z" /><path d="M59 33h5v17h-5z" /><ellipse cx="43" cy="54" rx="6.5" ry="4.5" /><ellipse cx="58" cy="50" rx="6.5" ry="4.5" />
   </g>;
-  // The site's own pixel icons, shown while Byte is idling
-  return <g className="byte-note" transform="translate(29 32)"><Sprite name={mood === "game" ? "gamepad" : mood} size={38} /></g>;
+  // The site's own pixel icons, shown while Byte is idling. The bobbing animation would
+  // replace a position set on the same element, so the position sits on an outer one.
+  return <g transform="translate(29 32)"><g className="byte-note"><Sprite name={mood === "game" ? "gamepad" : mood} size={38} /></g></g>;
 }
 
 /** A small chibi robot: a screen for a head, a box for a body and two floating pads. */
