@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import ByteSprite, { Mood } from "@/components/guide/ByteSprite";
 import { startMatcher, useMatcher } from "@/utils/matcher";
+import { useIntroDone } from "@/utils/intro-state";
 import { useTrack } from "@/utils/music";
 
 // The chat window is only downloaded once a visitor clicks the bot.
@@ -86,7 +87,8 @@ function Byte() {
   const matcher = useMatcher();
   const reduced = useReducedMotion();
   useBackgroundDownload();
-  const { greeting, celebrating, dismiss } = useGreeting(matcher.stage === "ready" || matcher.stage === "off", open);
+  const introDone = useIntroDone();
+  const { greeting, celebrating, dismiss } = useGreeting(introDone && (matcher.stage === "ready" || matcher.stage === "off"), open);
   const { trick, icon } = useIdlePlay(!open && !reduced && !celebrating && matcher.stage !== "loading");
   const mood: Mood = matcher.stage === "loading" ? "loading" : celebrating ? "talking" : playing ? "music" : icon ?? "idle";
   const show = () => { dismiss(); setWoken(true); setOpen(true); };

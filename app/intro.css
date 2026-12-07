@@ -1,0 +1,128 @@
+/* The opening: boot screen, campfire, manga page, arc reactor. Built to show in the first HTML. */
+
+/* The head script picks a mode before the first paint, so a returning visit never flashes it. */
+html[data-intro="off"] .intro, html[data-intro="done"] .intro { display: none; }
+html[data-intro="full"], html[data-intro="quick"] { overflow: hidden; }
+/* If scripts never start, the cover removes itself rather than trapping the visitor. */
+.intro:not([data-ready]) { animation: intro-failsafe 0s 8s forwards; }
+@keyframes intro-failsafe { to { visibility: hidden; pointer-events: none; } }
+
+.intro { position: fixed; inset: 0; z-index: 1000; overflow: hidden; color: var(--foreground); font-family: var(--font-body), sans-serif; }
+.intro[data-leaving="slide"] { animation: intro-slide .55s cubic-bezier(.76, 0, .24, 1) forwards; }
+.intro[data-leaving="fade"] { animation: intro-fade .6s ease-out forwards; }
+@keyframes intro-slide { to { transform: translateY(-100%); } }
+@keyframes intro-fade { to { opacity: 0; } }
+
+.intro-layer { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 35px 6%; }
+.intro-top, .intro-bottom { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+.intro-center { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.intro-bottom { color: var(--muted); }
+.intro-bottom .eyebrow, .intro-top .eyebrow { font-size: 10px; }
+
+/* 1. Boot */
+.intro-boot { z-index: 1; background: var(--background); background-image: radial-gradient(color-mix(in srgb, var(--ink) 17%, transparent) 1.2px, transparent 1.4px); background-size: 11px 11px; }
+.intro-logo { width: 92px; height: 92px; image-rendering: pixelated; border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); animation: intro-bob 1.2s steps(4) infinite; }
+.intro-boot[data-state="playing"] .intro-logo { animation: intro-hop .8s ease-out; }
+.intro-title { font-size: clamp(24px, 4vw, 54px); line-height: 1.3; letter-spacing: -.04em; font-weight: 700; }
+.intro-bar { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; width: min(440px, 80vw); padding: 6px; background: var(--surface); border: 3px solid var(--ink); border-radius: 4px; box-shadow: 5px 5px 0 var(--ink); }
+.intro-bar i { height: 14px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.intro-bar i[data-lit] { background: var(--primary); }
+.intro-status { font-family: var(--font-jetbrains-mono), monospace; font-size: 11px; letter-spacing: .1em; }
+.intro-tip { min-height: 1.4em; font-family: var(--font-hand), cursive; font-size: 15px; color: var(--muted); animation: intro-tip-in .35s ease both; }
+@keyframes intro-bob { 50% { translate: 0 -5px; } }
+@keyframes intro-hop { 35% { translate: 0 -22px; scale: .95 1.08; } 60% { translate: 0 0; scale: 1.08 .92; } }
+@keyframes intro-tip-in { from { opacity: 0; translate: 0 6px; } }
+
+/* Press Start sits over the boot screen's lower half. */
+.intro-start-wrap { position: absolute; z-index: 10; left: 0; right: 0; bottom: 14%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.intro-start { display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; background: var(--primary); color: var(--on-primary); border: 3px solid var(--ink); border-radius: 4px; box-shadow: 6px 6px 0 var(--ink); font-family: var(--font-display), sans-serif; font-size: clamp(18px, 3vw, 26px); letter-spacing: .08em; animation: intro-blink 1s steps(2, start) infinite; transition: translate .12s, box-shadow .12s; }
+.intro-start:hover, .intro-start:focus-visible { translate: -2px -2px; box-shadow: 9px 9px 0 var(--ink); animation: none; }
+.intro-start:active { translate: 4px 4px; box-shadow: 0 0 0 var(--ink); }
+.intro-hint { font-family: var(--font-jetbrains-mono), monospace; font-size: 10px; letter-spacing: .12em; color: var(--muted); }
+@keyframes intro-blink { 50% { opacity: .55; } }
+
+.intro-controls { position: absolute; z-index: 20; top: 22px; right: 22px; display: flex; gap: 8px; }
+.intro-controls button, .intro-quick-skip { display: inline-flex; align-items: center; gap: 7px; min-width: 38px; height: 38px; padding: 0 12px; justify-content: center; background: var(--surface); color: var(--foreground); border: 2px solid var(--ink); border-radius: 6px; font-size: 12px; font-weight: 700; }
+.intro-controls button:hover, .intro-quick-skip:hover { background: var(--foreground); color: var(--background); }
+.intro-quick-skip { position: absolute; z-index: 20; right: 22px; bottom: 20px; height: 32px; font-size: 11px; opacity: .8; }
+/* The boot screen's own top row leaves room for the controls. */
+.intro-top { padding-right: 140px; }
+
+/* 2. Campfire */
+.intro-camp { z-index: 2; justify-content: center; background: linear-gradient(#070812, #17143a 70%, #2a1a3a); color: #f5f1ff; animation: intro-in .8s ease-out both; }
+.intro-camp .intro-center { gap: 12px; }
+.intro-stars i { position: absolute; width: 3px; height: 3px; background: #fff; opacity: .2; animation: intro-twinkle 2.2s ease-in-out infinite; }
+.intro-fire { width: min(190px, 42vw); height: auto; overflow: visible; }
+.intro-glow { fill: #ff8a3a66; transform-origin: 60px 112px; animation: intro-glow .7s ease-in-out infinite alternate; }
+.intro-flame { transform-origin: 60px 118px; animation: intro-ignite 1.1s cubic-bezier(.3, 1.5, .5, 1) both, intro-flicker .35s ease-in-out 1.1s infinite alternate; }
+.intro-sparks rect { opacity: 0; animation: intro-spark 1.6s ease-out infinite; }
+.intro-camp .intro-name { font-size: clamp(24px, 4.4vw, 56px); line-height: 1.4; letter-spacing: -.04em; font-weight: 600; animation: intro-name-in .3s ease both; }
+.intro-camp .intro-name[lang="ar"] { letter-spacing: 0; }
+.intro-greeting { font-family: var(--font-jetbrains-mono), monospace; font-size: 11px; letter-spacing: .1em; color: #b2abcc; }
+@keyframes intro-in { from { opacity: 0; } }
+@keyframes intro-twinkle { 50% { opacity: .9; } }
+@keyframes intro-ignite { from { transform: scale(.15, .05); opacity: 0; } 60% { transform: scale(1.2, 1.3); opacity: 1; } }
+@keyframes intro-flicker { from { transform: scale(1, 1) skewX(-2deg); } to { transform: scale(.94, 1.08) skewX(3deg); } }
+@keyframes intro-glow { from { opacity: .55; transform: scale(.92); } to { opacity: 1; transform: scale(1.08); } }
+@keyframes intro-spark { 0% { opacity: 0; translate: 0 0; } 15% { opacity: 1; } 100% { opacity: 0; translate: var(--drift) -64px; } }
+@keyframes intro-name-in { from { opacity: 0; translate: 0 8px; } }
+
+/* 3. Manga page. A circle of paper grows out of the fire, ink is drawn, then the page turns. */
+.intro-manga { z-index: 4; padding: 0; background: transparent; justify-content: center; align-items: center; perspective: 1600px; }
+.intro-page { position: absolute; inset: 0; display: grid; place-items: center; padding: 6vmin; background-color: #fffdf8; background-image: radial-gradient(#15121b2e 1.2px, transparent 1.4px); background-size: 9px 9px; color: #15121b; clip-path: circle(0 at var(--from)); animation: intro-wipe .5s cubic-bezier(.5, 0, .3, 1) forwards; transform-origin: left center; backface-visibility: hidden; }
+.intro-page svg { width: min(100%, 980px); height: auto; max-height: 100%; }
+@keyframes intro-wipe { to { clip-path: circle(150% at var(--from)); } }
+.ink { stroke-dasharray: 1; stroke-dashoffset: 1; animation: intro-draw var(--draw) ease-out calc(var(--at) + .5s) forwards; }
+.ink-m .ink { stroke-width: 1.2; }
+@keyframes intro-draw { to { stroke-dashoffset: 0; } }
+.ink-word { font-family: var(--font-hand), cursive; font-size: 11px; fill: #15121b; opacity: 0; animation: intro-fade-in .3s ease-out 2.15s forwards; }
+.ink-sfx { font-family: var(--font-display), sans-serif; font-size: 12px; fill: #d7261e; stroke: #fff; stroke-width: 2.4px; paint-order: stroke fill; opacity: 0; transform-box: fill-box; transform-origin: center; rotate: -8deg; animation: intro-pop .3s cubic-bezier(.3, 2, .5, 1) 1s forwards; }
+.ink-chapter { font-size: 5px; fill: #15121b; opacity: 0; animation: intro-fade-in .3s ease-out 2.25s forwards; }
+@keyframes intro-fade-in { to { opacity: 1; } }
+@keyframes intro-pop { from { opacity: 0; scale: .3; } to { opacity: 1; scale: 1; } }
+.is-turning .intro-page { animation: intro-wipe .01s forwards, intro-turn .6s cubic-bezier(.5, 0, .75, 0) forwards; }
+@keyframes intro-turn { to { transform: rotateY(-100deg); box-shadow: -30px 0 60px #0006; } }
+.intro-fold { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(90deg, transparent 55%, #0000002e); }
+.is-turning .intro-fold { animation: intro-fold .6s ease-in forwards; }
+@keyframes intro-fold { 50% { opacity: 1; } to { opacity: 0; } }
+
+/* 4. Arc reactor (experimental). Original artwork: rings, coils and a core. */
+.intro-reactor { z-index: 3; justify-content: center; align-items: center; padding: 0; background: radial-gradient(circle at 50% 50%, #0a1822, #03070b 70%); }
+.rx { width: min(60vmin, 420px); height: auto; overflow: visible; --lit: 0; }
+.rx-core { fill-opacity: calc(.15 + var(--lit) * .85); filter: drop-shadow(0 0 calc(var(--lit) * 22px) #7fe9ff); transition: fill-opacity .25s; }
+.rx-ring { stroke: #7fe9ff; stroke-opacity: calc(.15 + var(--lit) * .85); filter: drop-shadow(0 0 calc(var(--lit) * 10px) #7fe9ff); }
+.rx-coil { opacity: calc(.25 + var(--lit) * .75); filter: drop-shadow(0 0 calc(var(--lit) * 5px) #7fe9ff); }
+.rx-halo { stroke: #7fe9ff; stroke-width: 1; opacity: calc(var(--lit) * .6); filter: blur(calc(var(--lit) * 4px)); }
+.rx-outer { transform-origin: 0 0; opacity: calc(.3 + var(--lit) * .5); }
+.rx-coils { transform-origin: 0 0; }
+.rx-ring-inner { transform-origin: 0 0; }
+.intro-reactor[data-stage="flicker"] .rx { animation: rx-flicker .7s steps(1) forwards; }
+.intro-reactor[data-stage="spin"] .rx, .intro-reactor[data-stage="bloom"] .rx { --lit: 1; animation: rx-power 1.6s ease-in both; }
+.intro-reactor[data-stage="spin"] .rx-coils, .intro-reactor[data-stage="bloom"] .rx-coils { animation: rx-spin 6s linear infinite; }
+.intro-reactor[data-stage="spin"] .rx-outer, .intro-reactor[data-stage="bloom"] .rx-outer { animation: rx-spin 12s linear infinite reverse; }
+.intro-reactor[data-stage="spin"] .rx-ring-inner, .intro-reactor[data-stage="bloom"] .rx-ring-inner { animation: rx-spin 2s linear infinite; }
+.intro-reactor[data-stage="bloom"] .rx { animation: rx-bloom .6s ease-in forwards; }
+.rx-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.intro-reactor[data-stage="bloom"] .rx-flash { animation: rx-flash .6s ease-in forwards; }
+@keyframes rx-flicker { 0% { --lit: 0; } 20% { --lit: .5; } 35% { --lit: 0; } 55% { --lit: .8; } 70% { --lit: .2; } 100% { --lit: .6; } }
+@keyframes rx-power { from { --lit: .5; scale: .96; } to { --lit: 1; scale: 1; } }
+@keyframes rx-spin { to { transform: rotate(360deg); } }
+@keyframes rx-bloom { to { scale: 7; opacity: .6; } }
+@keyframes rx-flash { 55% { opacity: .2; } to { opacity: 1; } }
+@property --lit { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+@media (max-width: 700px) {
+  .intro-layer { padding: 25px 6%; }
+  .intro-top { padding-right: 126px; }
+  .intro-controls { top: 14px; right: 14px; }
+  .intro-bar i { height: 11px; }
+  .intro-start-wrap { bottom: 12%; }
+}
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+
+/* The private page for judging the opening sounds. */
+.lab { max-width: 680px; margin: 0 auto; padding: 110px 6% 80px; display: flex; flex-direction: column; gap: 22px; }
+.lab h1 { font-size: 40px; }
+.lab ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.lab li { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.lab li span { font-size: 13px; color: var(--muted); }

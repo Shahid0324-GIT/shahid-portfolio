@@ -78,6 +78,16 @@ The navigation links between the full portfolio and a shareable `/resume` view. 
 - `public/projects/`: project screenshots and image provenance notes.
 - `public/resume.pdf`: the owner's existing resume.
 
+## Opening screen
+
+A Press Start intro plays once per session: boot screen, campfire, manga page, then an optional arc reactor. Returning visitors (within 30 days) get a short silent version. It is server-rendered, so the page never flashes before it.
+
+- `/?intro=replay` plays it again; add `&at=camp`, `&at=manga` or `&at=reactor` to jump to a scene.
+- `/?intro=off` skips it.
+- `/intro-lab` is a private page to audition each sound.
+- Set `ARC_REACTOR = false` in `utils/intro-config.ts` to drop the reactor scene. Timings and volumes live in the same file.
+- Sound credits: `public/projects/SOURCES.md`.
+
 ## Project previews
 
 Project screenshots come from the owner's repositories and public websites. Reverse ATS uses an original illustration labelled as a concept.

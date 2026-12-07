@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Camp from "@/components/game/Camp";
 import { SOCIALS } from "@/utils/constants";
+import { useIntroDone } from "@/utils/intro-state";
 
 const menu = [
   { label: "Start the quest", hint: "See my work", href: "#projects" },
@@ -15,6 +16,7 @@ const menu = [
 
 export default function Hero() {
   const reduced = useReducedMotion();
+  const ready = useIntroDone();
   const items = useRef<(HTMLAnchorElement | null)[]>([]);
   const move = (index: number) => items.current[(index + menu.length) % menu.length]?.focus();
 
@@ -26,7 +28,7 @@ export default function Hero() {
         <span className="hero-name" aria-label="Shahid">
           {"SHAHID".split("").map((letter, i) => <motion.span key={i} aria-hidden="true"
             initial={reduced ? false : { y: 80, rotate: -12, opacity: 0 }}
-            animate={{ y: 0, rotate: 0, opacity: 1 }}
+            animate={ready ? { y: 0, rotate: 0, opacity: 1 } : { y: 80, rotate: -12, opacity: 0 }}
             transition={{ type: "spring", stiffness: 260, damping: 15, delay: .08 * i }}
             whileHover={reduced ? undefined : { y: -12, rotate: i % 2 ? 6 : -6 }}>{letter}</motion.span>)}
         </span>

@@ -39,3 +39,17 @@ No audio is stored here. Headline songs load YouTube's player (youtube-nocookie.
 an upload by the artist, label or publisher. Other songs, and any a visitor chooses to hear
 that way, play as 30-second previews from Apple's catalogue, with a link to the full song.
 Nothing from either service loads until a visitor taps. The list is in `utils/tracks.ts`.
+
+## Opening screen sounds
+
+Files in `public/intro/`. All are CC0 (public domain) and bundled with the site:
+
+- `boot.mp3`: 8-bit loop by fluffrabbit (OpenGameArt).
+- `fantasy.mp3`: fantasy loop by Flixberry Entertainment (OpenGameArt).
+- `fire.ogg`: campfire crackle by Stoner Games (OpenGameArt).
+- `pen.ogg`: pen on paper, Freesound 194905 by marcoman89.
+- `flip-1.ogg`, `flip-2.ogg`, `flip-3.ogg`: page turns by starninjas (OpenGameArt).
+- `reactor.ogg`: power-up sweep by Kirill09 (OpenGameArt).
+- `hum.mp3`: energy hum by Snabisch (OpenGameArt).
+
+The power-up is a CC0 stand-in. The film's own sound belongs to Marvel and is not used.

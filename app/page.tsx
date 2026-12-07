@@ -1,4 +1,4 @@
-import Preloader from "@/components/Preloader";
+import Intro from "@/components/intro/Intro";
 import PageMotion from "@/components/PageMotion";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -9,5 +9,5 @@ import History from "@/components/History";
 import Contact from "@/components/Contact";
 
 export default function Home() {
-  return <main id="top"><Preloader /><PageMotion /><Hero /><About /><Inventory /><Projects /><History /><OffClock /><Contact /></main>;
+  return <><Intro /><main id="top"><PageMotion /><Hero /><About /><Inventory /><Projects /><History /><OffClock /><Contact /></main></>;
 }

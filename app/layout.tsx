@@ -5,6 +5,7 @@ import "./game.css";
 import "./header.css";
 import "./resume.css";
 import "./chat.css";
+import "./intro.css";
 import GameLayer from "@/components/game/GameLayer";
 import NowPlaying from "@/components/NowPlaying";
 import Guide from "@/components/guide/Guide";
@@ -64,6 +65,15 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
 };
 
+// Runs before the first paint. A returning visit, the resume view, reduced motion and
+// ?intro=off skip the opening, so the page never shows for a moment and then gets covered.
+const INTRO_MODE = `(function(){var d=document.documentElement,m="full";try{var q=new URLSearchParams(location.search).get("intro");
+if(location.pathname!=="/"||q==="off"||matchMedia("(prefers-reduced-motion: reduce)").matches)m="off";
+else if(q==="replay")m="full";
+else if(sessionStorage.getItem("shahid-intro-v2"))m="off";
+else{var s=localStorage.getItem("shahid-intro-seen");if(s&&Date.now()-Number(s)<30*864e5)m="quick"}}catch(e){m="off"}
+d.dataset.intro=m})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -71,6 +81,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_MODE }} />
+        <noscript><style>{".intro{display:none!important}html{overflow:auto!important}"}</style></noscript>
+      </head>
       <body
         className={`${body.variable} ${display.variable} ${hand.variable} ${mono.variable} ${geist.variable} ${geistMono.variable} font-sans antialiased`}
       >

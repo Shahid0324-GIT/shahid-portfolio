@@ -492,9 +492,6 @@ button.poster { display: block; width: 100%; padding: 0; background: transparent
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: ink .65s ease-in; }
 
-/* Intro */
-.intro-loader { cursor: pointer; }
-.intro-loader .intro-star { transform-origin: 50% 90%; animation: flame-sway .45s ease-in-out infinite alternate; }
 
 @keyframes flame-sway { from { transform: rotate(-6deg) scale(1); } to { transform: rotate(6deg) scale(1.15); } }
 @keyframes ink { from { clip-path: circle(0 at var(--ink-x) var(--ink-y)); } to { clip-path: circle(160% at var(--ink-x) var(--ink-y)); } }
